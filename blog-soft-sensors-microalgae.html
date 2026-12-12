@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can We Trust a &ldquo;Smart&rdquo; Sensor in an Algae Tank? | Dr. Nur Hidayah Zainan</title>
+  <meta name="description" content="A plain-language guide to our new Algal Research review on soft sensors for growing microalgae: why high accuracy scores can mislead and why sensor placement matters." />
+  <meta name="keywords" content="soft sensors, microalgae monitoring, photobioreactor, machine learning, model validation, sensor placement, R-squared, Algal Research, Nur Hidayah Zainan, microalgal cultivation" />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/blog-soft-sensors-microalgae.html" />
+  <meta property="og:title" content="Can We Trust a &ldquo;Smart&rdquo; Sensor in an Algae Tank?" />
+  <meta property="og:description" content="What we found in our new Algal Research review on soft sensors for microalgal cultivation, explained in plain language." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/blog-soft-sensors-microalgae.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta property="article:author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta property="article:published_time" content="2026-12-13" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="motion.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BLOG POST ===== -->
+  <article class="blog-post">
+    <div class="blog-post-container">
+
+      <a href="blog.html" class="blog-back">&larr; Back to Blog</a>
+
+      <header class="blog-post-header">
+        <div class="blog-meta">
+          <span class="blog-tag">New Paper</span>
+          <span class="blog-date">December 2026 &middot; 9 min read</span>
+        </div>
+        <h1><span class="m-line"><span>Can We Trust a &ldquo;Smart&rdquo; Sensor in an Algae Tank? What Our New Review Found</span></span></h1>
+        <div class="underline-accent"></div>
+      </header>
+
+      <div class="blog-post-hero">
+        <span class="hero-decor d1">&#129440;</span>
+        <span class="hero-decor d2">&#128161;</span>
+        <span class="hero-decor d3">&#127807;</span>
+        <span class="hero-decor d4">&#128202;</span>
+        <span class="hero-main">&#128225;</span>
+      </div>
+
+      <div class="blog-content">
+
+        <p>Our team has just published a review paper in the journal <strong>Algal Research</strong>. It is about <strong>soft sensors</strong>, which are a way of keeping an eye on microalgae while they grow. That might sound very technical, so in this post I will explain what we looked at and what we found, in plain language. You don&rsquo;t need a science background to follow along.</p>
+
+        <h2>First, why do we need to watch algae at all?</h2>
+
+        <p>Microalgae are tiny plant-like cells that live in water. People grow them in tanks, tubes and open ponds to make animal feed, food supplements, natural colourings and fish food, and also to clean wastewater and capture CO&#8322;.</p>
+
+        <p>Scientists call a tank full of growing algae a <strong>culture</strong>. Growing a culture well is a lot like looking after a garden. You need to know how much is growing, whether the cells are healthy, whether they are running out of nutrients, and whether unwanted organisms have moved in. With that information, a farmer can decide when to harvest, when to add nutrients, and how much air or CO&#8322; to bubble in (this bubbling is called <em>aeration</em>).</p>
+
+        <p>The traditional way to get that information is slow. Someone takes a sample out of the tank, carries it to the lab, dries it, weighs it, or counts the cells under a microscope. Some of these tests use up the sample, so it can&rsquo;t go back into the tank. And because each test is a one-off, you only get snapshots, and a lot can happen in between.</p>
+
+        <h2>So what is a &ldquo;soft sensor&rdquo;?</h2>
+
+        <p>A soft sensor has two parts:</p>
+
+        <ol>
+          <li><strong>A real, physical sensor</strong> that measures something easy to measure, such as how much light passes through the water, the colour of the culture in a camera image, or how brightly the cells glow under a special light.</li>
+          <li><strong>A model</strong> (a maths formula or a machine-learning program) that turns those readings into the thing we actually want to know, for example &ldquo;there are about 1.2 grams of algae in every litre&rdquo; or &ldquo;these cells are stressed.&rdquo;</li>
+        </ol>
+
+        <div class="blog-callout">
+          Think of a doctor who can&rsquo;t see inside your body, but can make a good guess about your health from your temperature, heart rate and skin colour. The thermometer is the physical sensor. The doctor&rsquo;s experience is the model. Together they work like a soft sensor.
+        </div>
+
+        <p>The word &ldquo;soft&rdquo; just means that part of the sensor is software. Because the readings come in continuously, a soft sensor can tell you what is happening in the tank right now, without anyone pulling out a sample.</p>
+
+        <h2>The &ldquo;eyes&rdquo;: what kinds of sensors are used?</h2>
+
+        <p>In the review we went through the main types of physical sensors that researchers use:</p>
+
+        <ul>
+          <li><strong>Light-blocking (optical density) sensors.</strong> The more algae there are, the cloudier the water and the less light gets through. Cheap and simple, but each sensor only works well over a certain range. In one study, a common type of reading gave a nice, steady response only while the culture was thinner than about 0.3 grams per litre. Above that, the readings stopped rising in step with the amount of algae.</li>
+          <li><strong>Cameras and microscopes.</strong> They can see colour, cell shape and size. They are sensitive to lighting and camera settings, though.</li>
+          <li><strong>&ldquo;Rainbow&rdquo; (spectral) sensors.</strong> Instead of one colour of light, they look at many colours at once. Different parts of the cell absorb different colours, so one reading can tell you several things together.</li>
+          <li><strong>Raman sensors.</strong> A more advanced laser technique that can reveal what the cells are made of, such as how much oil or pigment they contain.</li>
+          <li><strong>Glow (fluorescence) sensors.</strong> Chlorophyll gives off a faint red glow. That glow tells you how much algae there is, and also how well the cells are using light to grow (photosynthesis), a bit like checking whether they are &ldquo;happy&rdquo; or &ldquo;stressed.&rdquo;</li>
+          <li><strong>Chemical sensors.</strong> pH, temperature, dissolved oxygen and nutrients. These describe the cells&rsquo; surroundings, which helps explain changes in how they grow.</li>
+        </ul>
+
+        <p><strong>No single sensor is best for every job.</strong> The right one depends on what you want to measure, how thick the culture gets, and where the sensor has to work.</p>
+
+        <h2>The &ldquo;brains&rdquo;: which models are used?</h2>
+
+        <p>Researchers have tried everything from simple straight-line formulas to <em>neural networks</em>, computer programs loosely inspired by the brain that learn patterns from many examples. Some models are good with lots of linked readings (like the many colours from a rainbow sensor), some are good with images, some are good at spotting trends over time, and some are trained to raise an alarm when something looks abnormal. In one study, such an alarm picked up contamination when the unwanted organism made up only about 1% of the algae. The authors of that study were careful to say it was an early result, though, because they had only four contaminated samples to test on.</p>
+
+        <p><strong>A fancier model is not automatically a better one.</strong> Some simple methods did just as well as complicated AI models in controlled conditions. The best choice depends on the type of data and the question you are asking.</p>
+
+        <div class="blog-divider">&#127807; &middot; &#128225; &middot; &#127807;</div>
+
+        <h2>What we found: four big lessons</h2>
+
+        <div class="blog-stats">
+          <div class="blog-stat">
+            <span class="stat-emoji">&#127919;</span>
+            <span class="stat-big">0.968</span>
+            <span class="stat-desc">Accuracy score (R&sup2;) of one Raman model in the lab, before it dropped sharply in a bigger reactor</span>
+          </div>
+          <div class="blog-stat">
+            <span class="stat-emoji">&#128207;</span>
+            <span class="stat-big">0.59 vs 0.97</span>
+            <span class="stat-desc">Two very different scores from the same size of error, tested over two different ranges</span>
+          </div>
+          <div class="blog-stat">
+            <span class="stat-emoji">&#128205;</span>
+            <span class="stat-big">R(x)</span>
+            <span class="stat-desc">A new &ldquo;placement score&rdquo; we propose for choosing where to put a sensor</span>
+          </div>
+        </div>
+
+        <h3>Lesson 1: A high score does not mean the sensor will work in a new situation</h3>
+
+        <p>Researchers usually report how good their model is with a number called <strong>R&sup2;</strong> (&ldquo;R-squared&rdquo;). A score of 1 means the predictions matched the real lab measurements perfectly, and the closer to 1, the better. Many studies report very high values, like 0.95 or even 0.99.</p>
+
+        <p>The catch is <em>how</em> the model was tested. Imagine a student who practises with a set of exam questions and is then tested with questions taken from that same set. They will score very high, but that doesn&rsquo;t prove they can handle a brand-new exam.</p>
+
+        <p>The same thing happens with soft sensors. In many studies, the readings used to train the model and the readings used to test it came from the <strong>same tank, in the same experiment</strong>. Readings taken a few minutes apart from the same culture are almost identical, so the test is too easy.</p>
+
+        <p>A much tougher and more honest test is to check the model on a <strong>completely new batch</strong> of algae, a different tank, a different season, or a bigger reactor. One study we discussed shows why this matters. A Raman-based model scored R&sup2; = 0.968 in the lab. When it was moved straight to a 200-litre pilot reactor, its performance <strong>dropped sharply</strong>. It only recovered (to R&sup2; = 0.894) after it was retrained with data from 3 batches grown in the bigger reactor, and then tested on 12 other pilot batches it had never seen.</p>
+
+        <p>We also found that a large number of readings does not mean a large number of experiments. One study collected over 1,000 sensor readings, but all of them came from a single 30-day run in one reactor. That is closer to one experiment than to a thousand.</p>
+
+        <h3>Lesson 2: R&sup2; alone can fool you</h3>
+
+        <p>R&sup2; depends heavily on <strong>how wide the range</strong> of the test data is. To show this, we made a simple example with made-up data. Two sets of predictions had <em>exactly the same</em> typical error (about 42 milligrams per litre). One was tested over a narrow range of algae concentrations and got R&sup2; = 0.59. The other was tested over a wide range and got R&sup2; = 0.97.</p>
+
+        <div class="blog-callout">
+          Same mistakes, very different scores. A model with a higher R&sup2; is not necessarily more accurate. It may just have been tested over a wider range.
+        </div>
+
+        <p>That is why we recommend always reporting R&sup2; <strong>together with</strong> the typical size of the error, in real units such as grams per litre (scientists often use a measure called RMSE for this), and the range of values that was tested. With all three, readers get a much clearer picture of how good a sensor really is.</p>
+
+        <h3>Lesson 3: Where you put the sensor matters</h3>
+
+        <p>Think about tasting a big pot of soup. If you only taste from the spot right next to the hot burner, or from a corner where the spices haven&rsquo;t mixed in, you will get the wrong idea about the whole pot.</p>
+
+        <p>An algae tank is the same. Conditions are <strong>not the same everywhere</strong> inside it:</p>
+
+        <ul>
+          <li>Near the bubbler, there are lots of bubbles that can confuse light-based sensors.</li>
+          <li>Near the lit wall, the cells get a lot of light. Deeper inside, they are in the shade.</li>
+          <li>Some corners are &ldquo;dead zones&rdquo; where the water barely moves.</li>
+        </ul>
+
+        <p>So a sensor might be measuring a small local pocket instead of the whole culture. Engineers already use computer simulations of water flow and light models to map how water and light move inside these reactors, but mostly to design better reactors. They have rarely used those maps to decide <strong>where to place the sensor</strong>.</p>
+
+        <p>In the paper we propose a simple score, which we call <strong>R(x)</strong>, for comparing candidate sensor spots. For each spot, it looks at how far the local reading drifts, in relative terms, from the condition you actually care about, across different ways of running the tank (for example, more or less bubbling). The thing you care about is often the tank average, but it could also be, say, the light the cells experience on average. The score keeps the worst case. The spot with the lowest score is the one that stays closest to the real picture even on its worst day.</p>
+
+        <p>As a worked example, we applied it to published simulation results from another study. A well-mixed region scored about 0.32&ndash;0.40, while a stagnant region scored about 0.85&ndash;1.00, so the score pointed to the well-mixed region for general monitoring. This was only an illustration, though: no probe was actually installed in either region. The score is <strong>a proposal that still needs real experiments</strong>. No study has yet used it to choose a sensor spot and then checked that choice with real measurements. Also, the &ldquo;best&rdquo; spot depends on the goal. If you want an early warning of a problem, you might deliberately put a sensor in the dead zone where trouble starts first.</p>
+
+        <p>We also suggest that when people move a sensor from a small reactor to a big one, they should compare how well the water mixes and how much light reaches the cells in each one, and not just compare their size in litres. Two reactors of the same size can behave very differently inside.</p>
+
+        <h3>Lesson 4: Real farms need more than accuracy</h3>
+
+        <p>Even a very accurate soft sensor has to survive the real world. In the review we looked at the practical hurdles:</p>
+
+        <ul>
+          <li><strong>Cost versus benefit.</strong> Many algae uses, such as animal feed or cleaning wastewater, don&rsquo;t earn much money. An expensive system that needs a specialist to maintain it is hard to justify unless it clearly raises yield or prevents lost batches. It makes more sense for high-value products such as natural pigments and omega-3 fatty acids.</li>
+          <li><strong>Dirt and wear.</strong> Sensors sitting in algae water get coated with slime (called fouling), get hit by bubbles, and need cleaning and recalibration.</li>
+          <li><strong>Computing power.</strong> Some advanced models take many seconds to produce one answer. That is fine for tracking growth over days, but too slow for a quick alarm or for automatic control.</li>
+          <li><strong>Connecting it all together.</strong> The data has to travel reliably to the farm&rsquo;s control system, and the system needs a backup plan when a sensor fails or the network drops out.</li>
+          <li><strong>Long-term drift.</strong> Over months, seasons change, equipment ages and the algae themselves may change. A model that worked well a few months ago may need checking again.</li>
+        </ul>
+
+        <p>We also noticed that very few studies have measured how much a monitoring system actually improves productivity or profit. The economic benefit is still mostly unknown.</p>
+
+        <div class="blog-divider">&#10024; &middot; &#128221; &middot; &#10024;</div>
+
+        <h2>Our suggestion: a simple checklist for researchers</h2>
+
+        <p>To make studies easier to compare and trust, we put together a reporting checklist. In plain terms, every soft-sensor study should clearly say:</p>
+
+        <ol>
+          <li><strong>What</strong> it is trying to predict, and how the &ldquo;true&rdquo; value was measured in the lab.</li>
+          <li><strong>Which</strong> algae species, which reactor, and where the sensor was placed.</li>
+          <li><strong>How</strong> the model was built, and over what range of values.</li>
+          <li><strong>How independently</strong> it was tested: same experiment, new batch, new reactor or bigger scale?</li>
+          <li><strong>The error size and test range</strong>, not just R&sup2;.</li>
+          <li><strong>The practical side:</strong> drift, cleaning, recalibration, computing needs, cost, and what happens when a sensor fails.</li>
+        </ol>
+
+        <h2>What this means for algae farms</h2>
+
+        <p>Soft sensors could change how we grow microalgae. Instead of waiting for a lab result, farmers could watch their cultures in real time and make better decisions about harvesting, feeding and aeration, and catch problems early.</p>
+
+        <p>But a soft sensor is only as trustworthy as the way it was tested and the place it was installed. Our main message is that <strong>accuracy on paper is not enough</strong>. The field now needs sensors that are tested on new batches and new reactors, placed in spots that really represent the culture, and shown to keep working reliably, at a sensible cost, over long periods.</p>
+
+        <p>A big thank you to my co-authors, Nur Marissa Kamarul Baharin, Mohd Azan Mohammed Sapardi, Mohd-Zulhilmi Paiz Ismadi and Rashid Shamsuddin. We are grateful to the Ministry of Higher Education Malaysia for funding this work through the Fundamental Research Grant Scheme (FRGS), and to International Islamic University Malaysia for the Kulliyyah of Engineering Merit Scholarship.</p>
+
+      </div>
+
+      <div class="blog-footer-card clay">
+        <p><strong>Want to know more?</strong> This post is a simplified summary. For the full details, figures, tables and references, please read the original paper:</p>
+        <p class="blog-citation">Baharin, N.M.K., Sapardi, M.A.M., Ismadi, M.-Z.P., Shamsuddin, R., &amp; Zainan, N.H. (2027). Soft sensors for microalgal cultivation: From sensing and machine learning to validation, sensor placement, and practical use. <em>Algal Research</em>, 101, 105112.</p>
+        <a href="https://doi.org/10.1016/j.algal.2026.105112" class="blog-read-more" target="_blank" rel="noopener">https://doi.org/10.1016/j.algal.2026.105112 <span class="arrow">&rarr;</span></a>
+      </div>
+
+      <div style="text-align:center; margin-top: 2.5rem;">
+        <a href="blog.html" class="blog-back">&larr; Back to Blog</a>
+      </div>
+
+    </div>
+  </article>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=5"></script>
+  <script src="motion.js?v=1" defer></script>
+  <script src="ask-hidayah.js?v=1" defer></script>
+</body>
+</html>

@@ -19,6 +19,15 @@
 
 const blogPosts = [
   {
+    file: "blog-soft-sensors-microalgae.html",
+    title: "Can We Trust a \u201CSmart\u201D Sensor in an Algae Tank? What Our New Review Found",
+    tag: "New Paper",
+    date: "December 2026",
+    readTime: "9 min read",
+    icon: "\uD83D\uDCE1",
+    excerpt: "Our team has just published a review in <em>Algal Research</em> on <strong>soft sensors</strong>: physical sensors paired with smart models that watch microalgae grow in real time. Here is what we found, in plain language: why a high accuracy score can mislead, why sensor placement matters, and what it takes to make these sensors work on real algae farms&hellip;"
+  },
+  {
     file: "blog-microalgae-vs-astrophage.html",
     title: "Microalgae vs. Astrophage: How Science Fiction Reimagines Our Green Energy Future",
     tag: "Sci-Fi \u00d7 Science",

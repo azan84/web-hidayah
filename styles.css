@@ -1308,12 +1308,14 @@ section { padding: 5rem 1.5rem; }
 .blog-stat .stat-emoji { font-size: 1.5rem; margin-bottom: 0.4rem; display: block; }
 .blog-stat .stat-big {
   font-family: var(--font-mono);
-  font-size: 1.85rem; font-weight: 600;
+  font-size: clamp(1.2rem, 3vw, 1.85rem); font-weight: 600;
   background: linear-gradient(135deg, var(--teal-600), var(--teal-800));
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1; margin-bottom: 0.3rem; display: block;
 }
+[data-theme="dark"] .blog-stat .stat-big { background-image: linear-gradient(135deg, var(--teal-300), var(--cyan-300)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .blog-stat .stat-big { background-image: linear-gradient(135deg, var(--teal-300), var(--cyan-300)); } }
 .blog-stat .stat-desc { font-size: 0.72rem; color: var(--color-text-soft); font-weight: 500; line-height: 1.4; display: block; }
 
 .blog-callout {
@@ -1363,6 +1365,18 @@ section { padding: 5rem 1.5rem; }
   margin-bottom: 1.25rem;
 }
 .blog-footer-card .blog-read-more { margin: 0 auto; }
+.blog-footer-card .blog-citation {
+  font-family: var(--font-sans); font-style: normal;
+  font-size: 0.9rem; line-height: 1.6;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+.blog-footer-card .blog-read-more { overflow-wrap: anywhere; max-width: 100%; flex-wrap: wrap; justify-content: center; }
+/* DOI link on publication titles */
+.pub-title a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size var(--dur-fast) var(--ease-out-quart); }
+.pub-title a:hover, .pub-title a:focus-visible { background-size: 100% 1px; color: var(--color-primary); }
+.pub-doi { font-family: var(--font-mono, monospace); font-size: 0.75rem; }
+.pub-doi a { color: var(--color-primary); }
 
 /* ---------- 18. GALLERY ---------- */
 .gallery {

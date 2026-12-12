@@ -6,13 +6,13 @@
   <link rel="apple-touch-icon" href="Icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications &amp; Grants | Dr. Nur Hidayah Binti Zainan, UTM Researcher</title>
-  <meta name="description" content="Browse 16+ peer-reviewed publications and 7 funded research grants by Dr. Nur Hidayah Binti Zainan, UTM. Research in microalgae biofuel, catalytic pyrolysis, subcritical water extraction, and green bioprocessing. 394 citations, h-index 7." />
+  <meta name="description" content="Browse 17+ peer-reviewed publications and 7 funded research grants by Dr. Nur Hidayah Binti Zainan, UTM. Research in microalgae biofuel, catalytic pyrolysis, subcritical water extraction, and green bioprocessing. 394 citations, h-index 7." />
   <meta name="keywords" content="Nur Hidayah Zainan publications, UTM researcher, microalgae biofuel papers, catalytic pyrolysis, subcritical water extraction, FRGS grant, research grants Malaysia, bioprocess engineering publications" />
   <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hidayah.biomechemical.com/academics.html" />
   <meta property="og:title" content="Publications & Grants | Dr. Nur Hidayah Zainan" />
-  <meta property="og:description" content="16+ peer-reviewed publications and 7 funded grants in microalgae biofuel, green technology, and bioprocess engineering." />
+  <meta property="og:description" content="17+ peer-reviewed publications and 7 funded grants in microalgae biofuel, green technology, and bioprocess engineering." />
   <meta property="og:url" content="https://hidayah.biomechemical.com/academics.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
@@ -74,6 +74,7 @@
         <input type="text" class="pub-search" id="pubSearch" placeholder="Search by title, journal, or keyword..." />
         <div class="pub-filter-group" id="pubFilters">
           <button class="pub-filter-btn active" data-year="all">All</button>
+          <button class="pub-filter-btn" data-year="2026">2026</button>
           <button class="pub-filter-btn" data-year="2025">2025</button>
           <button class="pub-filter-btn" data-year="2024">2024</button>
           <button class="pub-filter-btn" data-year="2023">2023</button>
@@ -156,6 +157,7 @@
   <script>
     // ── Publication Data ──
     const publications = [
+      { title: "Soft sensors for microalgal cultivation: From sensing and machine learning to validation, sensor placement, and practical use", journal: "Algal Research 101 (2027), 105112", year: 2026, citations: 0, doi: "10.1016/j.algal.2026.105112" },
       { title: "Quality of bio-oil from catalytic pyrolysis of microalgae Chlorella vulgaris", journal: "Fuel 223, 12\u201319", year: 2018, citations: 215 },
       { title: "Catalytic pyrolysis of microalgae Tetraselmis suecica and characterization study using in situ Synchrotron-based Infrared Microscopy", journal: "Fuel 161, 345\u2013354", year: 2015, citations: 73 },
       { title: "Biochemical analysis and potential applications of aqueous and solid products generated from subcritical water extraction of microalgae Chlorella pyrenoidosa biomass", journal: "Journal of Applied Phycology 32(1), 111\u2013126", year: 2020, citations: 29 },
@@ -186,12 +188,12 @@
       let count = 0;
       publications.forEach(pub => {
         const yearMatch = filter === 'all' || (filter === 'older' && pub.year < 2018) || String(pub.year) === filter;
-        const textMatch = !query || pub.title.toLowerCase().includes(query) || pub.journal.toLowerCase().includes(query) || String(pub.year).includes(query);
+        const textMatch = !query || pub.title.toLowerCase().includes(query) || pub.journal.toLowerCase().includes(query) || String(pub.year).includes(query) || (pub.doi || '').toLowerCase().includes(query);
         if (!yearMatch || !textMatch) return;
         count++;
         const el = document.createElement('div');
         el.className = 'pub-item';
-        el.innerHTML = '<p class="pub-title">' + pub.title + '</p><div class="pub-meta"><span class="pub-year">' + pub.year + '</span><span class="pub-journal">' + pub.journal + '</span>' + (pub.citations > 0 ? '<span class="pub-citations"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>' + pub.citations + ' citations</span>' : '') + '</div>';
+        el.innerHTML = '<p class="pub-title">' + (pub.doi ? '<a href="https://doi.org/' + pub.doi + '" target="_blank" rel="noopener">' + pub.title + '</a>' : pub.title) + '</p><div class="pub-meta"><span class="pub-year">' + pub.year + '</span><span class="pub-journal">' + pub.journal + '</span>' + (pub.doi ? '<span class="pub-doi"><a href="https://doi.org/' + pub.doi + '" target="_blank" rel="noopener">doi:' + pub.doi + '</a></span>' : '') + (pub.citations > 0 ? '<span class="pub-citations"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>' + pub.citations + ' citations</span>' : '') + '</div>';
         pubList.appendChild(el);
       });
       pubCount.textContent = 'Showing ' + count + ' of ' + publications.length + ' publications';
