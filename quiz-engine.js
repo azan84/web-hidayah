@@ -2,7 +2,7 @@
    Shared Kahoot-style quiz engine
    Each quiz page defines window.QUIZ_CONFIG = {
      title:             "Thermodynamics Quiz",
-     subtitleBadge:     "SKTC 1623 · Chapters 1 & 2",
+     subtitleBadge:     "SKTU 1133 · Chapters 1 & 2",
      logoText:          "THERMO QUIZ",
      reviewText:        "Review Chapters 1 & 2",
      lbCollection:      "thermoQuizLB",      // Firestore collection
@@ -326,6 +326,8 @@
         }, err=>{
           console.warn('Firestore listener failed, falling back to localStorage.', err);
           firebaseReady = false;
+          updateBackendBadge();
+          lbSubscribers.forEach(fn=>{ try{fn();}catch(e){} });
         });
       return true;
     } catch(e){

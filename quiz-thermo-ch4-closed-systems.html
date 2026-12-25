@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Closed Systems Quiz (SKTU 1133) | Dr. Nur Hidayah Zainan</title>
+  <meta name="description" content="Kahoot-style quiz on Chapter 4 (Closed Systems) of Thermodynamics SKTU 1133. Test your knowledge of boundary work, energy balances and specific heats." />
+  <meta name="keywords" content="thermodynamics quiz, SKTU 1133, Kahoot, UTM, Nur Hidayah Zainan, chapter 4 energy analysis of closed systems, boundary work, polytropic process, specific heats, energy balance" />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/quiz-thermo-ch4-closed-systems.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="quiz-styles.css?v=2" />
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="quiz-config.js?v=1"></script>
+  <link rel="stylesheet" href="motion.css?v=1" />
+</head>
+<body class="quiz-body">
+
+  <div class="quiz-wrap">
+    <div class="quiz-topbar">
+      <a href="students.html" class="back-link">&larr; Back to Course</a>
+      <div class="quiz-logo">THERMO CH 4 <span style="opacity:.7;">QUIZ</span></div>
+    </div>
+
+    <div class="screen" id="startScreen">
+      <div style="text-align:center;">
+        <span class="start-badge">SKTU 1133 &middot; Chapter 4</span>
+        <span id="backendBadge" class="start-badge" style="margin-left:6px;background:linear-gradient(135deg,#6b7280,#9ca3af);">&#128190; Local &middot; this device only</span>
+      </div>
+      <h1>Closed Systems Quiz</h1>
+      <p class="sub">Boundary work, energy balances &amp; specific heats &mdash; play fast, answer smart!</p>
+
+      <div class="start-meta">
+        <div class="meta-pill"><div class="n" id="qCount">12</div><div class="l">Questions</div></div>
+        <div class="meta-pill"><div class="n">20s</div><div class="l">Per Question</div></div>
+        <div class="meta-pill"><div class="n">1000</div><div class="l">Max Points</div></div>
+      </div>
+
+      <label for="playerName" style="display:block;text-align:center;color:#46178f;font-weight:700;margin-bottom:10px;font-size:15px;">Enter your nickname to begin</label>
+      <input type="text" id="playerName" class="name-input" placeholder="Your nickname" maxlength="20" autocomplete="off" />
+      <button id="startBtn" class="start-btn" disabled>START QUIZ &rarr;</button>
+      <button id="viewLbBtn" type="button" style="display:block;width:100%;margin-top:10px;padding:14px;font-size:15px;font-weight:700;background:#ede9fe;color:#46178f;border:none;border-radius:14px;cursor:pointer;font-family:inherit;">&#127942; View Leaderboard</button>
+
+      <div class="how-to">
+        <h3>&#127919; How scoring works (just like Kahoot!)</h3>
+        <ul>
+          <li><strong>Correct answer</strong> = up to <strong>1000 points</strong> per question</li>
+          <li><strong>The faster you answer, the more points you earn</strong></li>
+          <li>Wrong answer or timeout = 0 points</li>
+          <li>Top scores appear on the shared class leaderboard</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen hidden" id="playScreen">
+      <div class="play-header">
+        <div class="q-counter" id="qCounter">Question 1 / 12</div>
+        <div class="timer-ring" aria-label="Time left">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="36"></circle>
+            <circle class="fg" id="timerFg" cx="40" cy="40" r="36"></circle>
+          </svg>
+          <div class="t" id="timerT">20</div>
+        </div>
+        <div class="q-score" id="qScore">&#11088; 0 pts</div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-chapter" id="qChapter">Topic</div>
+        <p class="q-text" id="qText">Question text...</p>
+      </div>
+
+      <div class="answer-grid" id="answerGrid"></div>
+    </div>
+
+    <div class="screen hidden" id="lbScreen">
+      <div style="text-align:center;"><div style="font-size:70px;line-height:1;margin-bottom:6px;">&#127942;</div></div>
+      <h1>Leaderboard</h1>
+      <p class="sub" id="lbSub">Top 10 scores saved on this device</p>
+      <div class="leaderboard" style="margin-bottom:20px;">
+        <div id="lbScreenList"></div>
+      </div>
+      <div class="end-buttons">
+        <button class="btn-primary" id="lbBackBtn">&larr; Back</button>
+        <button class="btn-danger" id="lbResetBtn">Reset Leaderboard</button>
+      </div>
+      <p id="lbNote" style="text-align:center;color:#6b6f73;font-size:12px;margin-top:18px;line-height:1.5;"></p>
+    </div>
+
+    <div class="feedback-screen hidden" id="feedbackScreen">
+      <div class="emoji" id="fbEmoji">&#127881;</div>
+      <h2 id="fbTitle" class="right">Correct!</h2>
+      <div class="points-earned" id="fbPoints">+900 points</div>
+      <div class="explain" id="fbExplain"></div>
+      <div class="total-score">Total: <strong id="fbTotal">0</strong> points</div>
+    </div>
+
+    <div class="screen hidden" id="endScreen">
+      <div class="final-trophy"><div class="emoji" id="finalEmoji">&#127942;</div></div>
+      <h1 id="finalTitle">Quiz Complete!</h1>
+      <p class="sub" id="finalSub">Well done, <span id="finalName">player</span>!</p>
+
+      <div class="final-score">
+        <div class="big" id="finalScore">0</div>
+        <div class="label">Total Points</div>
+      </div>
+
+      <div class="final-stats">
+        <div class="stat-tile"><div class="v" id="statCorrect">0 / 12</div><div class="k">Correct</div></div>
+        <div class="stat-tile"><div class="v" id="statAccuracy">0%</div><div class="k">Accuracy</div></div>
+        <div class="stat-tile"><div class="v" id="statAvg">0.0s</div><div class="k">Avg Time</div></div>
+      </div>
+
+      <div class="leaderboard">
+        <h3>&#127942; Top 10 Leaderboard</h3>
+        <div id="leaderboardList"></div>
+      </div>
+
+      <div class="end-buttons">
+        <button class="btn-primary" onclick="window.location.reload()">Play Again</button>
+        <a class="btn-secondary" href="students.html">Back to Course</a>
+        <button class="btn-danger" id="resetLbBtn">Reset Leaderboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+  window.QUIZ_CONFIG = {
+    title: "Closed Systems Quiz",
+    subtitleBadge: "SKTU 1133 &middot; Chapter 4",
+    logoText: "THERMO CH 4 QUIZ",
+    reviewText: "Review Chapter 4 (Closed Systems)",
+    lbCollection: "thermoCh4QuizLB",
+    lbLocalKey: "thermoCh4QuizLB",
+    totalQuestions: 12,
+    timePerQ: 20,
+    questions: [
+      {
+        chapter: "Boundary Work",
+        q: "The boundary work of a quasi-equilibrium process equals the area under the curve on a:",
+        options: [
+          "T&ndash;v diagram",
+          "P&ndash;T diagram",
+          "P&ndash;V diagram",
+          "T&ndash;s diagram"
+        ],
+        correct: 2,
+        explain: "W<sub>b</sub> = &int;P dV, which is the <strong>area under the P&ndash;V curve</strong>."
+      },
+      {
+        chapter: "Boundary Work",
+        q: "The boundary work in a rigid tank is:",
+        options: [
+          "Zero",
+          "P&Delta;V, always positive",
+          "mR&Delta;T",
+          "Equal to the heat added"
+        ],
+        correct: 0,
+        explain: "The volume of a rigid tank does not change, so dV = 0 and <strong>W<sub>b</sub> = 0</strong>."
+      },
+      {
+        chapter: "Boundary Work",
+        q: "A gas expands at a constant 200 kPa from 0.1 m&sup3; to 0.3 m&sup3;. The boundary work is:",
+        options: [
+          "20 kJ",
+          "60 kJ",
+          "80 kJ",
+          "40 kJ"
+        ],
+        correct: 3,
+        explain: "W<sub>b</sub> = P(V<sub>2</sub> &minus; V<sub>1</sub>) = 200 &times; (0.3 &minus; 0.1) = <strong>40 kJ</strong> (1 kPa&middot;m&sup3; = 1 kJ)."
+      },
+      {
+        chapter: "Boundary Work",
+        q: "When a gas is compressed, the boundary work done by the gas is:",
+        options: [
+          "Positive",
+          "Negative",
+          "Zero",
+          "Undefined"
+        ],
+        correct: 1,
+        explain: "During compression dV &lt; 0, so the boundary work is <strong>negative</strong>: work is done on the gas."
+      },
+      {
+        chapter: "Path Functions",
+        q: "A gas goes from state 1 to state 2 along two different paths. The boundary work is generally:",
+        options: [
+          "The same, as work is a property",
+          "Zero for both paths",
+          "Different, as work is a path function",
+          "Equal to the change in enthalpy"
+        ],
+        correct: 2,
+        explain: "Each path has a different area under it, because <strong>work is a path function</strong>."
+      },
+      {
+        chapter: "Polytropic Process",
+        q: "A polytropic process follows the relation:",
+        options: [
+          "PV<sup>n</sup> = constant",
+          "P/V<sup>n</sup> = constant",
+          "P + V<sup>n</sup> = constant",
+          "T/V<sup>n</sup> = constant"
+        ],
+        correct: 0,
+        explain: "In a <strong>polytropic process</strong>, PV<sup>n</sup> = C, where n and C are constants."
+      },
+      {
+        chapter: "Isothermal Process",
+        q: "For an ideal gas at constant temperature, the boundary work is:",
+        options: [
+          "P<sub>1</sub>(V<sub>2</sub> &minus; V<sub>1</sub>)",
+          "Zero",
+          "mc<sub>v</sub>&Delta;T",
+          "P<sub>1</sub>V<sub>1</sub> ln(V<sub>2</sub>/V<sub>1</sub>)"
+        ],
+        correct: 3,
+        explain: "With PV = constant, &int;P dV gives <strong>P<sub>1</sub>V<sub>1</sub> ln(V<sub>2</sub>/V<sub>1</sub>)</strong>."
+      },
+      {
+        chapter: "Energy Balance",
+        q: "A closed system receives 50 kJ of heat and does 20 kJ of work. Its energy change is:",
+        options: [
+          "+70 kJ",
+          "+30 kJ",
+          "&minus;30 kJ",
+          "&minus;70 kJ"
+        ],
+        correct: 1,
+        explain: "&Delta;E = Q &minus; W = 50 &minus; 20 = <strong>+30 kJ</strong>."
+      },
+      {
+        chapter: "Cycles",
+        q: "For a closed system undergoing a cycle, the change in total energy is:",
+        options: [
+          "Equal to the net work",
+          "Equal to the net heat",
+          "Zero",
+          "Always positive"
+        ],
+        correct: 2,
+        explain: "The initial and final states are identical, so <strong>&Delta;E = 0</strong> and the net work output equals the net heat input."
+      },
+      {
+        chapter: "Specific Heats",
+        q: "Why is c<sub>p</sub> greater than c<sub>v</sub> for a gas?",
+        options: [
+          "Extra energy is needed for expansion work",
+          "The gas has more mass at constant pressure",
+          "The temperature rises faster at constant pressure",
+          "Heat is lost at constant volume"
+        ],
+        correct: 0,
+        explain: "At constant pressure the gas expands, so energy must also be supplied for the <strong>expansion work</strong>."
+      },
+      {
+        chapter: "Specific Heats",
+        q: "For an ideal gas, c<sub>p</sub> and c<sub>v</sub> are related by:",
+        options: [
+          "c<sub>p</sub> = c<sub>v</sub> &minus; R",
+          "c<sub>p</sub> = R/c<sub>v</sub>",
+          "c<sub>p</sub> = c<sub>v</sub>",
+          "c<sub>p</sub> = c<sub>v</sub> + R"
+        ],
+        correct: 3,
+        explain: "For ideal gases, <strong>c<sub>p</sub> = c<sub>v</sub> + R</strong>."
+      },
+      {
+        chapter: "Ideal Gas",
+        q: "The internal energy of an ideal gas depends only on its:",
+        options: [
+          "Pressure",
+          "Temperature",
+          "Volume",
+          "Mass flow rate"
+        ],
+        correct: 1,
+        explain: "For an ideal gas, u = u(T): internal energy is a function of <strong>temperature only</strong>. So is enthalpy."
+      },
+      {
+        chapter: "Ideal Gas",
+        q: "2 kg of air (c<sub>v</sub> = 0.718 kJ/kg&middot;K) is heated by 10 K. Its internal energy rises by about:",
+        options: [
+          "7.2 kJ",
+          "20.1 kJ",
+          "14.4 kJ",
+          "143.6 kJ"
+        ],
+        correct: 2,
+        explain: "&Delta;U = mc<sub>v</sub>&Delta;T = 2 &times; 0.718 &times; 10 &asymp; <strong>14.4 kJ</strong>."
+      },
+      {
+        chapter: "Solids & Liquids",
+        q: "For an incompressible substance such as a solid or a liquid:",
+        options: [
+          "c<sub>p</sub> = c<sub>v</sub> = c",
+          "c<sub>p</sub> = c<sub>v</sub> + R",
+          "c<sub>v</sub> = 0",
+          "c<sub>p</sub> = 2c<sub>v</sub>"
+        ],
+        correct: 0,
+        explain: "The volume of solids and liquids stays essentially constant, so <strong>c<sub>p</sub> = c<sub>v</sub> = c</strong>."
+      },
+      {
+        chapter: "Specific Heats",
+        q: "A specific heat of 4.18 kJ/kg&middot;&deg;C, expressed in kJ/kg&middot;K, is:",
+        options: [
+          "277.33",
+          "0.015",
+          "1.16",
+          "4.18"
+        ],
+        correct: 3,
+        explain: "The two units are identical because &Delta;T(&deg;C) = &Delta;T(K), so the value is still <strong>4.18</strong>."
+      }
+    ]
+  };
+  </script>
+  <script src="quiz-engine.js?v=2"></script>
+  <script src="motion.js?v=1" defer></script>
+</body>
+</html>

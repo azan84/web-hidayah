@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Volumes Quiz (SKTU 1133) | Dr. Nur Hidayah Zainan</title>
+  <meta name="description" content="Kahoot-style quiz on Chapter 5 (Control Volumes) of Thermodynamics SKTU 1133. Test your knowledge of mass balances, flow work and steady-flow devices such as turbines, nozzles and throttling valves." />
+  <meta name="keywords" content="thermodynamics quiz, SKTU 1133, Kahoot, UTM, Nur Hidayah Zainan, chapter 5 mass and energy analysis of control volumes, steady flow, flow work, turbine, compressor, nozzle, throttling valve, heat exchanger" />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/quiz-thermo-ch5-control-volumes.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="quiz-styles.css?v=2" />
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="quiz-config.js?v=1"></script>
+  <link rel="stylesheet" href="motion.css?v=1" />
+</head>
+<body class="quiz-body">
+
+  <div class="quiz-wrap">
+    <div class="quiz-topbar">
+      <a href="students.html" class="back-link">&larr; Back to Course</a>
+      <div class="quiz-logo">THERMO CH 5 <span style="opacity:.7;">QUIZ</span></div>
+    </div>
+
+    <div class="screen" id="startScreen">
+      <div style="text-align:center;">
+        <span class="start-badge">SKTU 1133 &middot; Chapter 5</span>
+        <span id="backendBadge" class="start-badge" style="margin-left:6px;background:linear-gradient(135deg,#6b7280,#9ca3af);">&#128190; Local &middot; this device only</span>
+      </div>
+      <h1>Control Volumes Quiz</h1>
+      <p class="sub">Mass balances, flow work &amp; steady-flow devices &mdash; play fast, answer smart!</p>
+
+      <div class="start-meta">
+        <div class="meta-pill"><div class="n" id="qCount">12</div><div class="l">Questions</div></div>
+        <div class="meta-pill"><div class="n">20s</div><div class="l">Per Question</div></div>
+        <div class="meta-pill"><div class="n">1000</div><div class="l">Max Points</div></div>
+      </div>
+
+      <label for="playerName" style="display:block;text-align:center;color:#46178f;font-weight:700;margin-bottom:10px;font-size:15px;">Enter your nickname to begin</label>
+      <input type="text" id="playerName" class="name-input" placeholder="Your nickname" maxlength="20" autocomplete="off" />
+      <button id="startBtn" class="start-btn" disabled>START QUIZ &rarr;</button>
+      <button id="viewLbBtn" type="button" style="display:block;width:100%;margin-top:10px;padding:14px;font-size:15px;font-weight:700;background:#ede9fe;color:#46178f;border:none;border-radius:14px;cursor:pointer;font-family:inherit;">&#127942; View Leaderboard</button>
+
+      <div class="how-to">
+        <h3>&#127919; How scoring works (just like Kahoot!)</h3>
+        <ul>
+          <li><strong>Correct answer</strong> = up to <strong>1000 points</strong> per question</li>
+          <li><strong>The faster you answer, the more points you earn</strong></li>
+          <li>Wrong answer or timeout = 0 points</li>
+          <li>Top scores appear on the shared class leaderboard</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen hidden" id="playScreen">
+      <div class="play-header">
+        <div class="q-counter" id="qCounter">Question 1 / 12</div>
+        <div class="timer-ring" aria-label="Time left">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="36"></circle>
+            <circle class="fg" id="timerFg" cx="40" cy="40" r="36"></circle>
+          </svg>
+          <div class="t" id="timerT">20</div>
+        </div>
+        <div class="q-score" id="qScore">&#11088; 0 pts</div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-chapter" id="qChapter">Topic</div>
+        <p class="q-text" id="qText">Question text...</p>
+      </div>
+
+      <div class="answer-grid" id="answerGrid"></div>
+    </div>
+
+    <div class="screen hidden" id="lbScreen">
+      <div style="text-align:center;"><div style="font-size:70px;line-height:1;margin-bottom:6px;">&#127942;</div></div>
+      <h1>Leaderboard</h1>
+      <p class="sub" id="lbSub">Top 10 scores saved on this device</p>
+      <div class="leaderboard" style="margin-bottom:20px;">
+        <div id="lbScreenList"></div>
+      </div>
+      <div class="end-buttons">
+        <button class="btn-primary" id="lbBackBtn">&larr; Back</button>
+        <button class="btn-danger" id="lbResetBtn">Reset Leaderboard</button>
+      </div>
+      <p id="lbNote" style="text-align:center;color:#6b6f73;font-size:12px;margin-top:18px;line-height:1.5;"></p>
+    </div>
+
+    <div class="feedback-screen hidden" id="feedbackScreen">
+      <div class="emoji" id="fbEmoji">&#127881;</div>
+      <h2 id="fbTitle" class="right">Correct!</h2>
+      <div class="points-earned" id="fbPoints">+900 points</div>
+      <div class="explain" id="fbExplain"></div>
+      <div class="total-score">Total: <strong id="fbTotal">0</strong> points</div>
+    </div>
+
+    <div class="screen hidden" id="endScreen">
+      <div class="final-trophy"><div class="emoji" id="finalEmoji">&#127942;</div></div>
+      <h1 id="finalTitle">Quiz Complete!</h1>
+      <p class="sub" id="finalSub">Well done, <span id="finalName">player</span>!</p>
+
+      <div class="final-score">
+        <div class="big" id="finalScore">0</div>
+        <div class="label">Total Points</div>
+      </div>
+
+      <div class="final-stats">
+        <div class="stat-tile"><div class="v" id="statCorrect">0 / 12</div><div class="k">Correct</div></div>
+        <div class="stat-tile"><div class="v" id="statAccuracy">0%</div><div class="k">Accuracy</div></div>
+        <div class="stat-tile"><div class="v" id="statAvg">0.0s</div><div class="k">Avg Time</div></div>
+      </div>
+
+      <div class="leaderboard">
+        <h3>&#127942; Top 10 Leaderboard</h3>
+        <div id="leaderboardList"></div>
+      </div>
+
+      <div class="end-buttons">
+        <button class="btn-primary" onclick="window.location.reload()">Play Again</button>
+        <a class="btn-secondary" href="students.html">Back to Course</a>
+        <button class="btn-danger" id="resetLbBtn">Reset Leaderboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+  window.QUIZ_CONFIG = {
+    title: "Control Volumes Quiz",
+    subtitleBadge: "SKTU 1133 &middot; Chapter 5",
+    logoText: "THERMO CH 5 QUIZ",
+    reviewText: "Review Chapter 5 (Control Volumes)",
+    lbCollection: "thermoCh5QuizLB",
+    lbLocalKey: "thermoCh5QuizLB",
+    totalQuestions: 12,
+    timePerQ: 20,
+    questions: [
+      {
+        chapter: "Mass Flow Rate",
+        q: "For uniform density, the mass flow rate through a pipe is:",
+        options: [
+          "&rho;V<sub>avg</sub>/A<sub>c</sub>",
+          "&rho;V<sub>avg</sub>A<sub>c</sub>",
+          "V<sub>avg</sub>A<sub>c</sub>/&rho;",
+          "&rho;A<sub>c</sub>/V<sub>avg</sub>"
+        ],
+        correct: 1,
+        explain: "Mass flow rate = <strong>&rho;V<sub>avg</sub>A<sub>c</sub></strong> (kg/s), where V<sub>avg</sub> is the average velocity."
+      },
+      {
+        chapter: "Mass Flow Rate",
+        q: "Water (1000 kg/m&sup3;) flows at 2 m/s through a 0.01 m&sup2; pipe. The mass flow rate is:",
+        options: [
+          "2 kg/s",
+          "200 kg/s",
+          "5 kg/s",
+          "20 kg/s"
+        ],
+        correct: 3,
+        explain: "1000 &times; 2 &times; 0.01 = <strong>20 kg/s</strong>."
+      },
+      {
+        chapter: "Steady Flow",
+        q: "During a steady-flow process, the total mass inside the control volume:",
+        options: [
+          "Stays constant",
+          "Increases with time",
+          "Decreases with time",
+          "Is always zero"
+        ],
+        correct: 0,
+        explain: "In steady flow <strong>m<sub>CV</sub> is constant</strong>, so mass enters and leaves at the same rate."
+      },
+      {
+        chapter: "Steady Flow",
+        q: "A mixing chamber receives 3 kg/s of cold water and 2 kg/s of hot water. In steady flow, the outlet carries:",
+        options: [
+          "1 kg/s",
+          "6 kg/s",
+          "5 kg/s",
+          "2.5 kg/s"
+        ],
+        correct: 2,
+        explain: "Total mass in = total mass out: 3 + 2 = <strong>5 kg/s</strong>."
+      },
+      {
+        chapter: "Steady Flow",
+        q: "The boundary work of a steady-flow system with a fixed control volume is:",
+        options: [
+          "Equal to the flow work",
+          "Zero",
+          "Equal to the shaft work",
+          "Always negative"
+        ],
+        correct: 1,
+        explain: "The volume of the control volume is constant, so the <strong>boundary work is zero</strong>."
+      },
+      {
+        chapter: "Volume Flow",
+        q: "In a steady-flow air compressor, compared with the inlet, the outlet volume flow rate is:",
+        options: [
+          "Larger",
+          "The same",
+          "Zero",
+          "Smaller"
+        ],
+        correct: 3,
+        explain: "The mass flow rate is constant but the air is denser at the exit, so the <strong>volume flow rate is smaller</strong>. Volume is not conserved."
+      },
+      {
+        chapter: "Flow Work",
+        q: "The flow work per unit mass is:",
+        options: [
+          "Pv",
+          "P/v",
+          "u + Pv",
+          "V&sup2;/2"
+        ],
+        correct: 0,
+        explain: "Pushing a unit mass across the boundary takes flow work of <strong>Pv</strong>, the product of two properties."
+      },
+      {
+        chapter: "Flowing Fluid",
+        q: "The total energy per unit mass of a flowing fluid is:",
+        options: [
+          "u + ke + pe",
+          "h &minus; ke &minus; pe",
+          "h + ke + pe",
+          "Pv + ke"
+        ],
+        correct: 2,
+        explain: "Adding flow energy Pv to u + ke + pe gives <strong>h + ke + pe</strong>. Enthalpy already includes the flow work."
+      },
+      {
+        chapter: "Nozzles & Diffusers",
+        q: "What does a nozzle do to a flowing fluid?",
+        options: [
+          "Raises its pressure and slows it down",
+          "Speeds it up while its pressure drops",
+          "Keeps its velocity constant",
+          "Adds shaft work to it"
+        ],
+        correct: 1,
+        explain: "A <strong>nozzle</strong> increases velocity at the expense of pressure. A diffuser does the opposite."
+      },
+      {
+        chapter: "Turbines",
+        q: "Which device produces shaft work from a flowing fluid?",
+        options: [
+          "Compressor",
+          "Pump",
+          "Throttling valve",
+          "Turbine"
+        ],
+        correct: 3,
+        explain: "A <strong>turbine</strong> produces shaft work as the fluid&rsquo;s enthalpy drops. Compressors and pumps consume work."
+      },
+      {
+        chapter: "Turbines",
+        q: "Steam enters an adiabatic turbine at h = 3200 kJ/kg and leaves at 2400 kJ/kg. Ignoring ke and pe, the work output is:",
+        options: [
+          "800 kJ/kg",
+          "5600 kJ/kg",
+          "2400 kJ/kg",
+          "1.33 kJ/kg"
+        ],
+        correct: 0,
+        explain: "w<sub>out</sub> = h<sub>1</sub> &minus; h<sub>2</sub> = 3200 &minus; 2400 = <strong>800 kJ/kg</strong>."
+      },
+      {
+        chapter: "Pumps",
+        q: "The main difference between a pump and a compressor is that a pump:",
+        options: [
+          "Produces work",
+          "Lowers the pressure",
+          "Handles liquids",
+          "Needs no shaft"
+        ],
+        correct: 2,
+        explain: "Both raise the pressure using shaft work, but <strong>pumps handle liquids</strong> and compressors handle gases."
+      },
+      {
+        chapter: "Throttling Valves",
+        q: "Which property is the same at the inlet and exit of a throttling valve?",
+        options: [
+          "Pressure",
+          "Enthalpy",
+          "Specific volume",
+          "Entropy"
+        ],
+        correct: 1,
+        explain: "With q &asymp; 0, w = 0 and negligible ke and pe changes, <strong>h<sub>1</sub> &asymp; h<sub>2</sub></strong>. The valve is an isenthalpic device."
+      },
+      {
+        chapter: "Throttling Valves",
+        q: "When an ideal gas is throttled, its temperature:",
+        options: [
+          "Drops sharply",
+          "Rises sharply",
+          "Doubles",
+          "Stays constant"
+        ],
+        correct: 3,
+        explain: "For an ideal gas h = h(T). Constant enthalpy therefore means <strong>constant temperature</strong>."
+      },
+      {
+        chapter: "Heat Exchangers",
+        q: "In a heat exchanger, the two fluid streams:",
+        options: [
+          "Exchange heat without mixing",
+          "Mix to reach one temperature",
+          "Exchange shaft work",
+          "Must have equal flow rates"
+        ],
+        correct: 0,
+        explain: "In a <strong>heat exchanger</strong>, heat passes through the wall between the streams, which do not mix. In a mixing chamber they do."
+      }
+    ]
+  };
+  </script>
+  <script src="quiz-engine.js?v=2"></script>
+  <script src="motion.js?v=1" defer></script>
+</body>
+</html>

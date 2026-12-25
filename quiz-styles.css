@@ -58,7 +58,7 @@ body.quiz-body {
   animation: pop .4s cubic-bezier(.2,1.4,.5,1);
 }
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-.screen.hidden{display:none;}
+.screen.hidden,.feedback-screen.hidden{display:none;}
 .screen h1{
   font-size:clamp(28px,5vw,44px);
   font-weight:800;
