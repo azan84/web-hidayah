@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piston and boundary work simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Push or release a piston and see where the energy goes. The shaded area on the P-V diagram is the work." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-piston.html" />
+  <meta property="og:title" content="Piston and boundary work simulator" />
+  <meta property="og:description" content="Push or release a piston and see where the energy goes. The shaded area on the P-V diagram is the work." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-piston.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#thermodynamics">Back to Thermodynamics</a>
+      <h1>Piston and boundary work</h1>
+      <p class="lede">Push or release a piston and see where the energy goes. The shaded area on the P-V diagram is the work.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="Air in a cylinder with a moving piston, beside bars for heat, work and internal energy"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Pressure against volume, with the area under the path shaded"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s1)">Your path, area = work</li><li class="dash" style="--k:var(--color-text-muted)">Other paths to the same volume</li></ul></div>
+      </div>
+      
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>Air expands from 0.1 to 0.3 m³ at constant pressure, at constant temperature, and with no heat transfer. Which one does the most work?</p>
+            <button type="button" class="btn" data-set="{&quot;path&quot;:&quot;p&quot;,&quot;P1&quot;:200,&quot;V2&quot;:0.3}">Constant pressure</button> <button type="button" class="btn" data-set="{&quot;path&quot;:&quot;t&quot;,&quot;P1&quot;:200,&quot;V2&quot;:0.3}">Constant temperature</button> <button type="button" class="btn" data-set="{&quot;path&quot;:&quot;a&quot;,&quot;P1&quot;:200,&quot;V2&quot;:0.3}">No heat transfer</button>
+            <details><summary>Check your answer</summary><p>Constant pressure: 40.0 kJ. Constant temperature gives 22.0 kJ and adiabatic gives 17.8 kJ. The end volume is the same each time, so work depends on the path.</p></details>
+          </li>
+          <li>
+            <p>Compress insulated air to half its volume. No heat goes in. What happens to the temperature?</p>
+            <button type="button" class="btn" data-set="{&quot;path&quot;:&quot;a&quot;,&quot;P1&quot;:200,&quot;V2&quot;:0.05}">Set it up</button>
+            <details><summary>Check your answer</summary><p>It rises from 300 K to 396 K. The 16.0 kJ of work you put in has nowhere to go except internal energy.</p></details>
+          </li>
+          <li>
+            <p>Heat a rigid tank until its pressure doubles. How much boundary work is done?</p>
+            <button type="button" class="btn" data-set="{&quot;path&quot;:&quot;v&quot;,&quot;P1&quot;:200,&quot;ratio&quot;:2}">Set it up</button>
+            <details><summary>Check your answer</summary><p>None, because the volume never changes. All 50.0 kJ of heat becomes internal energy and the temperature doubles to 600 K.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>Boundary work is the area under the path on a P-V diagram.</p><div class="eq"><i>W</i> = ∫ <i>P</i> d<i>V</i></div><p>The first law then balances the account for the gas.</p><div class="eq"><i>Q</i> − <i>W</i> = Δ<i>U</i> = <i>m c<sub>v</sub></i> (<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>)</div>
+   <p>Most paths fit <i>PV<sup>n</sup></i> = constant. <i>n</i> = 0 is constant pressure, <i>n</i> = 1 is constant temperature for an ideal gas, and <i>n</i> = 1.4 is adiabatic for air.</p><p>Here <i>W</i> is positive when the gas does work, and <i>Q</i> is positive when heat enters.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>Air is an ideal gas with <i>R</i> = 0.287 and constant <i>c<sub>v</sub></i> = 0.718 kJ/kg·K. At high temperatures the real <i>c<sub>v</sub></i> is larger.</li><li>The piston moves slowly and without friction.</li><li>The moving dots only suggest gas molecules. They are not to scale.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="thermo-materials/sktu1133/ch03-heat-and-work.pdf" target="_blank" rel="noopener">Slides: Energy transfer by heat and work</a></li><li><a href="thermo-materials/sktu1133/ch04-closed-systems.pdf" target="_blank" rel="noopener">Slides: Closed systems</a></li><li><a href="quiz-thermo-ch4-closed-systems.html">Take the closed systems quiz</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/piston.js?v=1"></script>
+</body>
+</html>

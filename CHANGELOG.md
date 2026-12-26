@@ -2,6 +2,13 @@
 
 All feature changes are grouped by the 10 numbered steps from the autonomous redesign prompt. Dates use ISO format.
 
+## Classes page and simulators (2026-12-26)
+
+- New `classes.html` ("Classes" in the main menu) with slides, simulators, quizzes and video for Thermodynamics, Downstream Bioprocessing and Engineering Statics. Course materials moved here from `students.html`; quiz "Back to Course" links follow.
+- Eight simulators: `sim-steam`, `sim-piston`, `sim-second-law`, `sim-rankine`, `sim-cell-disruption`, `sim-filtration`, `sim-settling`, `sim-beam`. Code is in `sims/`: `physics.js` (equations only, runs in Node), `core.js` (sliders, charts, animation), one file per simulator.
+- SKTU 1133 class slides added in `thermo-materials/sktu1133/`, compressed. Course information is on the page.
+- Wording corrected in two quiz questions (sedimentation tank, compressor) and one topic label.
+
 ## [redesign-v2] — 2026-04-18 (branch)
 
 ### Foundation — design tokens & primitives

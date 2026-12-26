@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can this engine exist? simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Someone claims a very efficient engine. The first law cannot tell you whether it is true. Entropy can." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-second-law.html" />
+  <meta property="og:title" content="Can this engine exist? simulator" />
+  <meta property="og:description" content="Someone claims a very efficient engine. The first law cannot tell you whether it is true. Entropy can." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-second-law.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#thermodynamics">Back to Thermodynamics</a>
+      <h1>Can this engine exist?</h1>
+      <p class="lede">Someone claims a very efficient engine. The first law cannot tell you whether it is true. Entropy can.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="A machine between a hot side and a cold side, with arrows for heat and work, and bars for entropy change"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Best possible performance against hot side temperature, with your machine marked"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s1)">Carnot limit</li><li style="--k:var(--s2)">Your machine</li></ul></div>
+      </div>
+      
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>An inventor claims 70% efficiency between 900 K and 300 K. Would you invest?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;e&quot;,&quot;TH&quot;:900,&quot;TL&quot;:300,&quot;eff&quot;:70}">Set it up</button>
+            <details><summary>Check your answer</summary><p>No. The Carnot limit is 1 − 300/900 = 66.7%. Total entropy would change by 300/300 − 1000/900 = −0.111 kJ/K, and it can never fall.</p></details>
+          </li>
+          <li>
+            <p>A real engine between the same temperatures reaches 40%. How much work was lost, and how is that tied to entropy?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;e&quot;,&quot;TH&quot;:900,&quot;TL&quot;:300,&quot;eff&quot;:40}">Set it up</button>
+            <details><summary>Check your answer</summary><p>It makes 400 kJ where a perfect engine would make 666.7 kJ, so 266.7 kJ is lost. That equals <i>T<sub>L</sub> S</i><sub>gen</sub> = 300 × 0.889. Entropy generation is a measure of wasted work.</p></details>
+          </li>
+          <li>
+            <p>You can make the hot side 100 K hotter or the cold side 100 K colder. Which raises the limit more?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;e&quot;,&quot;TH&quot;:1000,&quot;TL&quot;:300,&quot;eff&quot;:40}">Hotter: 1000 K</button> <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;e&quot;,&quot;TH&quot;:900,&quot;TL&quot;:200,&quot;eff&quot;:40}">Colder: 200 K</button>
+            <details><summary>Check your answer</summary><p>Colder. The limit goes from 66.7% to 70.0% with the hotter source, but to 77.8% with the colder sink. In practice the cold side is a river or the air, so engineers raise the hot side.</p></details>
+          </li>
+          <li>
+            <p>A freezer at 255 K sits in a 300 K room and has a COP of 2. Is it allowed? What is the best it could do?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;f&quot;,&quot;TH&quot;:300,&quot;TL&quot;:255,&quot;cop&quot;:2}">Set it up</button>
+            <details><summary>Check your answer</summary><p>Yes. It generates 0.108 kJ/K for every 100 kJ removed. The limit is 255/(300 − 255) = 5.67. A COP above 1 is normal, because the machine moves heat instead of making it.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>The first law only counts energy.</p><div class="eq"><i>Q<sub>H</sub></i> = <i>W</i> + <i>Q<sub>L</sub></i></div><p>The second law counts entropy too. For an engine, the hot source loses entropy and the cold sink gains it. The total may never fall.</p><div class="eq"><i>S</i><sub>gen</sub> = <i>Q<sub>L</sub></i>/<i>T<sub>L</sub></i> − <i>Q<sub>H</sub></i>/<i>T<sub>H</sub></i> ≥ 0</div>
+   <p>Setting <i>S</i><sub>gen</sub> = 0 gives the best possible engine.</p><div class="eq"><i>η</i><sub>Carnot</sub> = 1 − <i>T<sub>L</sub></i>/<i>T<sub>H</sub></i></div><p>A refrigerator runs the other way, so the signs swap: <i>S</i><sub>gen</sub> = <i>Q<sub>H</sub></i>/<i>T<sub>H</sub></i> − <i>Q<sub>L</sub></i>/<i>T<sub>L</sub></i>.</p><div class="eq">COP<sub>R</sub> = <i>Q<sub>L</sub></i>/<i>W</i> ≤ <i>T<sub>L</sub></i>/(<i>T<sub>H</sub></i> − <i>T<sub>L</sub></i>)</div><p>Always use kelvin here, never °C.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>The hot and cold sides are so large that their temperatures do not change.</li><li>The machine works in a cycle, so its own entropy is back where it started after each cycle.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="thermo-materials/sktu1133/ch06-second-law.pdf" target="_blank" rel="noopener">Slides: The second law</a></li><li><a href="thermo-materials/sktu1133/ch07-entropy.pdf" target="_blank" rel="noopener">Slides: Entropy</a></li><li><a href="sim-rankine.html">Next: a real heat engine, the steam power plant</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/secondlaw.js?v=1"></script>
+</body>
+</html>

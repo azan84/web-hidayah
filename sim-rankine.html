@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam power plant simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Run a Rankine cycle. Change the boiler, turbine, pump and condenser, and see how much of the heat becomes work." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-rankine.html" />
+  <meta property="og:title" content="Steam power plant simulator" />
+  <meta property="og:description" content="Run a Rankine cycle. Change the boiler, turbine, pump and condenser, and see how much of the heat becomes work." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-rankine.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#thermodynamics">Back to Thermodynamics</a>
+      <h1>Steam power plant</h1>
+      <p class="lede">Run a Rankine cycle. Change the boiler, turbine, pump and condenser, and see how much of the heat becomes work.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene tall"><canvas id="scene" role="img" aria-label="Boiler, turbine, condenser and pump joined by pipes, with numbered states"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Temperature against entropy for the cycle, with the saturation dome"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s2)">Heat added</li><li style="--k:var(--s1)">Turbine and pump</li><li style="--k:var(--s3)">Heat rejected</li><li style="--k:var(--color-text-muted)">Saturation dome</li></ul></div>
+      </div>
+      <div class="states-wrap" tabindex="0" role="region" aria-label="State table"><table class="states" id="states"><caption>Properties at each numbered state</caption><thead><tr><th scope="col">State</th><th scope="col">P</th><th scope="col">T (°C)</th><th scope="col">h (kJ/kg)</th><th scope="col">s (kJ/kg·K)</th><th scope="col">Quality</th></tr></thead><tbody></tbody></table></div>
+      <details class="work"><summary>Show the full calculation with these numbers</summary><ol id="work"></ol></details>
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>Lower the condenser pressure from 100 kPa to 10 kPa. What gets better, and what gets worse?</p>
+            <button type="button" class="btn" data-set="{&quot;pb&quot;:8,&quot;T3&quot;:500,&quot;pc&quot;:100,&quot;et&quot;:85,&quot;ep&quot;:80,&quot;rh&quot;:false}">100 kPa</button> <button type="button" class="btn" data-set="{&quot;pb&quot;:8,&quot;T3&quot;:500,&quot;pc&quot;:10,&quot;et&quot;:85,&quot;ep&quot;:80,&quot;rh&quot;:false}">10 kPa</button>
+            <details><summary>Check your answer</summary><p>Efficiency climbs from 27.1% to 33.4%, but the steam leaves the turbine wetter: quality falls from 0.96 to 0.89.</p></details>
+          </li>
+          <li>
+            <p>Raise the boiler pressure to 15 MPa. The efficiency goes up, so why would an engineer worry? Then turn on reheat at 3 MPa.</p>
+            <button type="button" class="btn" data-set="{&quot;pb&quot;:15,&quot;T3&quot;:500,&quot;pc&quot;:10,&quot;et&quot;:85,&quot;ep&quot;:80,&quot;rh&quot;:false}">15 MPa</button> <button type="button" class="btn" data-set="{&quot;pb&quot;:15,&quot;T3&quot;:500,&quot;pc&quot;:10,&quot;et&quot;:85,&quot;ep&quot;:80,&quot;rh&quot;:true,&quot;pr&quot;:3}">Add reheat</button>
+            <details><summary>Check your answer</summary><p>At 15 MPa the efficiency is 35.1%, but 16% of the exhaust is liquid, which wears the blades. Reheat brings the quality back to 0.95 and lifts the efficiency to 36.9%.</p></details>
+          </li>
+          <li>
+            <p>Which hurts more: a pump that drops from 80% to 40%, or a turbine that drops from 85% to 60%?</p>
+            <button type="button" class="btn" data-set="{&quot;pb&quot;:8,&quot;T3&quot;:500,&quot;pc&quot;:10,&quot;et&quot;:85,&quot;ep&quot;:40,&quot;rh&quot;:false}">Poor pump</button> <button type="button" class="btn" data-set="{&quot;pb&quot;:8,&quot;T3&quot;:500,&quot;pc&quot;:10,&quot;et&quot;:60,&quot;ep&quot;:80,&quot;rh&quot;:false}">Poor turbine</button>
+            <details><summary>Check your answer</summary><p>The turbine, by far. The poor pump costs 0.2 points of efficiency and the poor turbine costs about 10. Pumping a liquid takes only about 1% of the turbine work.</p></details>
+          </li>
+          <li>
+            <p>Example 10-2 from your slides: an ideal cycle at 4 MPa, 400 °C and 10 kPa, without and with reheat at 0.4 MPa. Solve it by hand first.</p>
+            <button type="button" class="btn" data-set="{&quot;pb&quot;:4,&quot;T3&quot;:400,&quot;pc&quot;:10,&quot;et&quot;:100,&quot;ep&quot;:100,&quot;rh&quot;:false}">Without reheat</button> <button type="button" class="btn" data-set="{&quot;pb&quot;:4,&quot;T3&quot;:400,&quot;pc&quot;:10,&quot;et&quot;:100,&quot;ep&quot;:100,&quot;rh&quot;:true,&quot;pr&quot;:0.4}">With reheat</button>
+            <details><summary>Check your answer</summary><p>Efficiency goes from 35.3% to 35.9% and exit quality from 0.816 to 0.967. Reheat helps efficiency only a little here. Its main gift is dry steam. Open the worked calculation above to compare each step.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>Each device is a steady-flow problem, so each one is a difference in enthalpy.</p><div class="eq"><i>q</i><sub>in</sub> = <i>h</i><sub>3</sub> − <i>h</i><sub>2</sub> &nbsp;&nbsp; <i>w</i><sub>turb</sub> = <i>h</i><sub>3</sub> − <i>h</i><sub>4</sub></div><div class="eq"><i>w</i><sub>pump</sub> = <i>v</i><sub>1</sub> (<i>P</i><sub>2</sub> − <i>P</i><sub>1</sub>) / <i>η<sub>P</sub></i></div><div class="eq"><i>η</i><sub>th</sub> = (<i>w</i><sub>turb</sub> − <i>w</i><sub>pump</sub>) / <i>q</i><sub>in</sub></div>
+   <p>With reheat, add the second turbine to the work and the reheater to the heat. Real turbines lose some of the ideal drop, so state 4 sits to the right of state 3 on the chart.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>No pressure drop or heat loss in the pipes, boiler or condenser.</li><li>Water leaves the condenser as saturated liquid.</li><li>Reheat brings the steam back to the turbine inlet temperature.</li><li>The efficiency counts heat reaching the steam. Losses in the furnace and generator would lower it.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="thermo-materials/sktu1133/ch10-vapor-power-cycles.pdf" target="_blank" rel="noopener">Slides: Vapor and combined power cycles</a></li><li><a href="thermo-materials/thermo-lec-10.pdf" target="_blank" rel="noopener">Lecture 10: Vapor and combined power cycles</a></li><li><a href="quiz-thermo-ch5-control-volumes.html">Take the control volumes quiz</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/rankine.js?v=1"></script>
+</body>
+</html>

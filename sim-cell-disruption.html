@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breaking cells open simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="The product is locked inside the cells. Break them open, but do not cook what you are trying to recover." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-cell-disruption.html" />
+  <meta property="og:title" content="Breaking cells open simulator" />
+  <meta property="og:description" content="The product is locked inside the cells. Break them open, but do not cook what you are trying to recover." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-cell-disruption.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#downstream">Back to Downstream Bioprocessing</a>
+      <h1>Breaking cells open</h1>
+      <p class="lede">The product is locked inside the cells. Break them open, but do not cook what you are trying to recover.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="Cells before and after being broken open, with product released"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Product released and still active against operating pressure"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s1)">Released</li><li class="dash" style="--k:var(--s2)">Released and still active</li></ul></div>
+      </div>
+      <details class="work"><summary>Show the full calculation with these numbers</summary><ol id="work"></ol></details>
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>Three passes at 60 MPa, or one pass at 120 MPa: which releases more, and which uses less energy?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;h&quot;,&quot;cell&quot;:&quot;yeast&quot;,&quot;p&quot;:60,&quot;n&quot;:3,&quot;cool&quot;:true}">3 passes at 60</button> <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;h&quot;,&quot;cell&quot;:&quot;yeast&quot;,&quot;p&quot;:120,&quot;n&quot;:1,&quot;cool&quot;:true}">1 pass at 120</button>
+            <details><summary>Check your answer</summary><p>One pass at 120 MPa wins on both. It releases nearly everything for 33 kWh/m³, while three passes at 60 MPa release about 90% for 50 kWh/m³. In this model pressure is raised to the power 2.9, but passes only count once.</p></details>
+          </li>
+          <li>
+            <p>Run three passes at 120 MPa and skip the chilling. What happens to the product?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;h&quot;,&quot;cell&quot;:&quot;yeast&quot;,&quot;p&quot;:120,&quot;n&quot;:3,&quot;cool&quot;:false}">Without chilling</button> <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;h&quot;,&quot;cell&quot;:&quot;yeast&quot;,&quot;p&quot;:120,&quot;n&quot;:3,&quot;cool&quot;:true}">With chilling</button>
+            <details><summary>Check your answer</summary><p>The liquid reaches about 91 °C and the heat-sensitive product is destroyed. Chill between passes and it never goes above 34 °C, so about 99% survives.</p></details>
+          </li>
+          <li>
+            <p>From Lecture 4: ultrasound released 3.49 mg/mL after 60 s and 4.56 mg/mL after 120 s. What do you expect at 240 s?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;u&quot;,&quot;t&quot;:240,&quot;th&quot;:50.75,&quot;cm&quot;:5.033}">Set it up</button>
+            <details><summary>Check your answer</summary><p>About 4.99 mg/mL. Divide the two readings: 4.56/3.49 = 1 + exp(−60/θ), so θ ≈ 50.8 s. Then <i>C</i><sub>max</sub> = 3.49/(1 − exp(−60/50.8)) ≈ 5.03 mg/mL. Doubling the time from 120 s adds less than 10%.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>In a homogeniser, the cells break as they are forced through a narrow gap. The share released, <i>R</i>, depends on the number of passes <i>N</i> and strongly on pressure <i>P</i>. This equation is an extra that is not in Lecture 4, but the same idea applies to the French press.</p><div class="eq"><i>R</i> = 1 − exp(−<i>K N P<sup>a</sup></i>)</div><p>With an ultrasonic probe, release follows time. This is the Lecture 4 equation. Choose Ultrasonic probe above to use it.</p><div class="eq"><i>C</i> / <i>C</i><sub>max</sub> = 1 − exp(−<i>t</i> / <i>θ</i>)</div><p>Pressure energy ends up as heat, roughly 2.4 °C for every 10 MPa in each pass.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>The exponents (2.9 for yeast, 2.2 for <i>E. coli</i>) follow published fits. The constant <i>K</i> is a teaching value, so do not use these results to size equipment.</li><li>The product is an imagined enzyme that starts to fail near 55 °C. Real products differ.</li><li>Energy counts the pressure only, not the pump losses or the chiller.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="downstream-materials/lec-04-cell-disruption.pdf" target="_blank" rel="noopener">Lecture 4: Cell disruption</a></li><li><a href="quiz-downstream-cell-disruption.html">Take the cell disruption quiz</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/disruption.js?v=1"></script>
+</body>
+</html>

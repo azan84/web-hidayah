@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shear and moment diagrams simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Drag a load along the beam and watch the shear force and bending moment diagrams redraw. Move the cut to read the forces inside." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-beam.html" />
+  <meta property="og:title" content="Shear and moment diagrams simulator" />
+  <meta property="og:description" content="Drag a load along the beam and watch the shear force and bending moment diagrams redraw. Move the cut to read the forces inside." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-beam.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#statics">Back to Engineering Statics</a>
+      <h1>Shear and moment diagrams</h1>
+      <p class="lede">Drag a load along the beam and watch the shear force and bending moment diagrams redraw. Move the cut to read the forces inside.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="A loaded beam with its supports, reactions and a movable cut. Use the sliders to move the load and the cut."></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Shear force along the beam"></canvas></div>
+        <div style="position:relative"><canvas id="plot2" role="img" aria-label="Bending moment along the beam"></canvas></div></div>
+      </div>
+      
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>A 20 kN load sits 4 m from A on a 10 m beam. Where is the bending moment largest? What if you move the load to the middle?</p>
+            <button type="button" class="btn" data-set="{&quot;sup&quot;:&quot;s&quot;,&quot;P1&quot;:20,&quot;x1&quot;:4,&quot;w&quot;:0,&quot;cut&quot;:4}">Load at 4 m</button> <button type="button" class="btn" data-set="{&quot;sup&quot;:&quot;s&quot;,&quot;P1&quot;:20,&quot;x1&quot;:5,&quot;w&quot;:0,&quot;cut&quot;:5}">Load in the middle</button>
+            <details><summary>Check your answer</summary><p>Directly under the load, where the shear changes sign: 48 kN·m. In the middle it grows to 50 kN·m, the worst position for a single load.</p></details>
+          </li>
+          <li>
+            <p>Swap the point load for 5 kN/m along the whole beam. What do the two diagrams look like?</p>
+            <button type="button" class="btn" data-set="{&quot;sup&quot;:&quot;s&quot;,&quot;P1&quot;:0,&quot;w&quot;:5,&quot;a&quot;:0,&quot;e&quot;:10,&quot;cut&quot;:5}">Set it up</button>
+            <details><summary>Check your answer</summary><p>The shear is a straight sloping line and the moment is a curve. The moment peaks at 62.5 kN·m in the middle, exactly where the shear crosses zero.</p></details>
+          </li>
+          <li>
+            <p>Put 20 kN on the tip of an overhang. Which way does support A push?</p>
+            <button type="button" class="btn" data-set="{&quot;sup&quot;:&quot;o&quot;,&quot;P1&quot;:20,&quot;x1&quot;:10,&quot;w&quot;:0,&quot;cut&quot;:7}">Set it up</button>
+            <details><summary>Check your answer</summary><p>Downwards, with 8.6 kN. The beam wants to tip over B, so A has to hold it down. The moment at B is −60 kN·m.</p></details>
+          </li>
+          <li>
+            <p>On a cantilever, move a 20 kN load from 5 m to 10 m from the wall. What happens to the moment at the wall?</p>
+            <button type="button" class="btn" data-set="{&quot;sup&quot;:&quot;c&quot;,&quot;P1&quot;:20,&quot;x1&quot;:5,&quot;w&quot;:0,&quot;cut&quot;:0}">Load at 5 m</button> <button type="button" class="btn" data-set="{&quot;sup&quot;:&quot;c&quot;,&quot;P1&quot;:20,&quot;x1&quot;:10,&quot;w&quot;:0,&quot;cut&quot;:0}">Load at 10 m</button>
+            <details><summary>Check your answer</summary><p>It doubles in size, from −100 to −200 kN·m, because the lever arm doubles. The shear stays at 20 kN.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>Start with the reactions. Forces add to zero and moments about any point add to zero.</p><div class="eq">Σ<i>F<sub>y</sub></i> = 0 &nbsp;&nbsp; Σ<i>M</i> = 0</div><p>Then cut the beam. The shear and moment at the cut are whatever keeps the left-hand piece in balance.</p><div class="eq">d<i>V</i>/d<i>x</i> = −<i>w</i> &nbsp;&nbsp; d<i>M</i>/d<i>x</i> = <i>V</i></div><p>So the moment peaks where the shear crosses zero, and a point load makes the shear jump.</p><p>Shear is positive when the left-hand piece is pushed up. Moment is positive when the beam sags.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>The beam has no weight of its own.</li><li>The bending is exaggerated so you can see it.</li><li>The pin and roller are at 0 and 10 m, or at 0 and 7 m with the overhang.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="classes.html#statics">Watch the step-by-step video</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/beam.js?v=1"></script>
+</body>
+</html>

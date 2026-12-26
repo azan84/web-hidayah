@@ -10,7 +10,7 @@
      questions:         [ ... ],             // array of question objects
      totalQuestions:    12,                  // optional (default = min(12, questions.length))
      timePerQ:          20,                  // optional (default 20)
-     backHref:          "students.html"      // optional (default "students.html")
+     backHref:          "classes.html"      // optional (default "classes.html")
    };
    ============================================================ */
 

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filtration and cake build-up simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Solids pile up on the filter and slow everything down. Watch the cake form, then try a filter aid, a steady pump or cross-flow." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-filtration.html" />
+  <meta property="og:title" content="Filtration and cake build-up simulator" />
+  <meta property="og:description" content="Solids pile up on the filter and slow everything down. Watch the cake form, then try a filter aid, a steady pump or cross-flow." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-filtration.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#downstream">Back to Downstream Bioprocessing</a>
+      <h1>Filtration and cake build-up</h1>
+      <p class="lede">Solids pile up on the filter and slow everything down. Watch the cake form, then try a filter aid, a steady pump or cross-flow.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="Feed above a filter, a cake of solids building up on it, and clear filtrate below"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Filtrate flow or pressure drop against time"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s1)">With cross-flow</li><li class="dash" style="--k:var(--s2)">Without cross-flow</li></ul></div>
+      </div>
+      <details class="work"><summary>Show the full calculation with these numbers</summary><ol id="work"></ol></details><div class="lin" id="lin"><h2>Straight-line test</h2><p>Plot t/V against V. The slope gives the cake resistance and the intercept gives the filter resistance.</p><p id="linNums"></p><div class="sim-chart"><canvas id="plot2" role="img" aria-label="Time divided by volume against volume, a straight line"></canvas></div></div>
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>Double the pressure from 100 to 200 kPa. Do you collect twice as much filtrate in an hour?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;p&quot;,&quot;dP&quot;:100,&quot;c&quot;:10,&quot;mu&quot;:1,&quot;aid&quot;:false,&quot;soft&quot;:false,&quot;t&quot;:60}">100 kPa</button> <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;p&quot;,&quot;dP&quot;:200,&quot;c&quot;:10,&quot;mu&quot;:1,&quot;aid&quot;:false,&quot;soft&quot;:false,&quot;t&quot;:60}">200 kPa</button>
+            <details><summary>Check your answer</summary><p>No. You go from 800 to about 1,150 L/m², only 44% more. Once the cake controls the flow, the volume grows with the square root of pressure.</p></details>
+          </li>
+          <li>
+            <p>Soft cells squash together under pressure. Compare 100 kPa with 400 kPa for a soft cake.</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;p&quot;,&quot;dP&quot;:100,&quot;c&quot;:10,&quot;mu&quot;:1,&quot;aid&quot;:false,&quot;soft&quot;:true,&quot;t&quot;:60}">100 kPa</button> <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;p&quot;,&quot;dP&quot;:400,&quot;c&quot;:10,&quot;mu&quot;:1,&quot;aid&quot;:false,&quot;soft&quot;:true,&quot;t&quot;:60}">400 kPa</button>
+            <details><summary>Check your answer</summary><p>Four times the pressure gives only about 20% more filtrate: 958 against 800 L/m². The squashed cake resists more. Turn on the filter aid to see why it helps.</p></details>
+          </li>
+          <li>
+            <p>Hold the flow constant at 200 L/m²·h, then at 400. How does the pressure needed after an hour change?</p>
+            <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;r&quot;,&quot;J&quot;:200,&quot;c&quot;:10,&quot;mu&quot;:1,&quot;aid&quot;:false,&quot;soft&quot;:false,&quot;t&quot;:60}">200 L/m²·h</button> <button type="button" class="btn" data-set="{&quot;m&quot;:&quot;r&quot;,&quot;J&quot;:400,&quot;c&quot;:10,&quot;mu&quot;:1,&quot;aid&quot;:false,&quot;soft&quot;:false,&quot;t&quot;:60}">400 L/m²·h</button>
+            <details><summary>Check your answer</summary><p>It rises from about 14 to 50 kPa. Doubling the rate makes the pressure line four times steeper and doubles where it starts.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>Darcy’s law says flow is push divided by resistance. Here the resistance is the cake plus the filter itself.</p><div class="eq"><i>J</i> = Δ<i>P</i> / [ <i>μ</i> (<i>α c V</i> + <i>R<sub>m</sub></i>) ]</div><p>At constant pressure this rearranges into a straight line, which is how you measure a cake in the lab.</p><div class="eq"><i>t</i> / <i>V</i> = (<i>μ α c</i> / 2Δ<i>P</i>) <i>V</i> + <i>μ R<sub>m</sub></i> / Δ<i>P</i></div><p><i>J</i> is the flow through each square metre, <i>V</i> is filtrate per square metre of filter, <i>c</i> is solids per volume of filtrate, <i>α</i> is the cake resistance and <i>R<sub>m</sub></i> is the filter resistance.</p><p>To match Lecture 5, where <i>Q</i> = <i>kA</i>Δ<i>P</i>/<i>μl</i>: <i>J</i> = <i>Q</i>/<i>A</i>, and <i>R<sub>m</sub></i> = <i>l</i>/<i>k</i>.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>Cake resistance is set at 10¹¹ m/kg, the filter aid cuts it to a quarter, and the cake is 35% solids. For soft cells, <i>α</i> grows with pressure to the power 0.8, or 0.4 with filter aid. These are teaching values.</li><li>Cross-flow removes cake at a rate that grows with flow speed. That is a simple stand-in for a complicated process.</li><li>The cake is drawn thicker than life.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="downstream-materials/lec-05-filtration.pdf" target="_blank" rel="noopener">Lecture 5: Filtration</a></li><li><a href="quiz-downstream-filtration.html">Take the filtration quiz</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/filtration.js?v=1"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ const outFile = path.resolve(here, "../src/knowledge.js");
 const SITE = "https://hidayah.biomechemical.com";
 
 // Page order: core pages first, then blog posts alphabetically.
-const CORE = ["index.html", "academics.html", "students.html", "personal.html", "blog.html"];
+const CORE = ["index.html", "academics.html", "students.html", "classes.html", "personal.html", "blog.html"];
 const blogPosts = fs
   .readdirSync(siteRoot)
   .filter((f) => /^blog-.+\.html$/.test(f))

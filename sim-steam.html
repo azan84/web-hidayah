@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boiling water simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Heat one kilogram of water in a cylinder and watch it go from liquid to steam. The chart follows the same water across the T-v diagram." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-steam.html" />
+  <meta property="og:title" content="Boiling water simulator" />
+  <meta property="og:description" content="Heat one kilogram of water in a cylinder and watch it go from liquid to steam. The chart follows the same water across the T-v diagram." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-steam.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#thermodynamics">Back to Thermodynamics</a>
+      <h1>Boiling water</h1>
+      <p class="lede">Heat one kilogram of water in a cylinder and watch it go from liquid to steam. The chart follows the same water across the T-v diagram.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="Cylinder with a piston, holding water that turns to steam as it is heated"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Temperature against specific volume, with the saturation dome"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s1)">Saturation dome</li><li style="--k:var(--s2)">Path so far</li><li class="dash" style="--k:var(--color-text-muted)">Rest of the path</li></ul></div>
+      </div>
+      <div class="states-wrap" tabindex="0" role="region" aria-label="Saturation table"><table class="states" id="sat"><caption>Steam table row at this pressure. Check it against your own table.</caption><thead><tr><th scope="col">P</th><th scope="col">T<sub>sat</sub> (°C)</th><th scope="col">v<sub>f</sub> (m³/kg)</th><th scope="col">v<sub>g</sub> (m³/kg)</th><th scope="col">u<sub>f</sub> (kJ/kg)</th><th scope="col">u<sub>g</sub> (kJ/kg)</th><th scope="col">h<sub>f</sub> (kJ/kg)</th><th scope="col">h<sub>fg</sub> (kJ/kg)</th><th scope="col">h<sub>g</sub> (kJ/kg)</th><th scope="col">s<sub>f</sub> (kJ/kg·K)</th><th scope="col">s<sub>g</sub> (kJ/kg·K)</th></tr></thead><tbody><tr></tr></tbody></table></div>
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>Water boils near 100 °C at 100 kPa. Drop the pressure to 10 kPa. Does it boil hotter or cooler?</p>
+            <button type="button" class="btn" data-set="{&quot;p&quot;:0.01,&quot;q&quot;:800}">Set it up</button>
+            <details><summary>Check your answer</summary><p>Cooler: 45.8 °C. At 1 MPa it is 179.9 °C, which is why food cooks faster in a pressure cooker.</p></details>
+          </li>
+          <li>
+            <p>Boil the water at 100 kPa until half of its mass is vapour. How much of the <em>volume</em> is still liquid?</p>
+            <button type="button" class="btn" data-set="{&quot;p&quot;:0.1,&quot;q&quot;:1462}">Set it up</button>
+            <details><summary>Check your answer</summary><p>Less than 0.1%. Saturated vapour takes up about 1,600 times more room than the liquid it came from, so quality tells you about mass, not about the level you see.</p></details>
+          </li>
+          <li>
+            <p>Take saturated liquid all the way to saturated vapour. Does that step need more heat at 10 MPa or at 100 kPa?</p>
+            <button type="button" class="btn" data-set="{&quot;p&quot;:0.1,&quot;q&quot;:1462}">100 kPa</button> <button type="button" class="btn" data-set="{&quot;p&quot;:10,&quot;q&quot;:1973}">10 MPa</button>
+            <details><summary>Check your answer</summary><p>At 100 kPa. This is the latent heat, <i>h<sub>fg</sub></i>: about 2,258 kJ/kg at 100 kPa but only 1,318 kJ/kg at 10 MPa. The flat line gets shorter as pressure rises and vanishes at the critical point. The water does need more heat to <em>reach</em> boiling at 10 MPa, because it boils at 311 °C.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>At constant pressure, all the heat you add shows up as a rise in enthalpy.</p><div class="eq"><i>q</i> = <i>h</i><sub>2</sub> − <i>h</i><sub>1</sub></div>
+   <p>Inside the dome, temperature and pressure are tied together, so you need one more number to fix the state. That number is the quality, the share of the mass that is vapour.</p><div class="eq"><i>v</i> = <i>v<sub>f</sub></i> + <i>x</i> (<i>v<sub>g</sub></i> − <i>v<sub>f</sub></i>)</div><p>The same pattern works for <i>h</i>, <i>u</i> and <i>s</i>.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>Water properties come from the IAPWS-IF97 equations. They agree with printed steam tables to about 0.1%.</li><li>The piston height is on a squeezed scale. At true scale the steam at 100 kPa would need a cylinder over 1,000 times taller than the liquid.</li><li>Heating is slow and even, so the water is always in equilibrium.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="thermo-materials/sktu1133/ch02-pure-substances.pdf" target="_blank" rel="noopener">Slides: Properties of pure substances</a></li><li><a href="thermo-materials/thermo-lec-03.pdf" target="_blank" rel="noopener">Lecture 3: Properties of pure substances</a></li><li><a href="quiz-thermo-ch3-pure-substances.html">Take the pure substances quiz</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/steam.js?v=1"></script>
+</body>
+</html>

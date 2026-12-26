@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="Icon.png" />
+  <link rel="apple-touch-icon" href="Icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settling race simulator | Dr. Nur Hidayah Zainan, UTM</title>
+  <meta name="description" content="Two particles race down a 10 cm tube. Change their size, their density and the liquid, then switch from gravity to a centrifuge." />
+  <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hidayah.biomechemical.com/sim-settling.html" />
+  <meta property="og:title" content="Settling race simulator" />
+  <meta property="og:description" content="Two particles race down a 10 cm tube. Change their size, their density and the liquid, then switch from gravity to a centrifuge." />
+  <meta property="og:url" content="https://hidayah.biomechemical.com/sim-settling.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hidayah.biomechemical.com/Profile_pic.png" />
+  <meta name="theme-color" content="#0d4f4a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="sims/sims.css?v=1" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="nav-overlay" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Dr. <span>Hidayah</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="personal.html">Personal</a></li>
+        <li class="nav-indicator-host" aria-hidden="true"><span class="nav-indicator"></span></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+  <header class="class-head">
+    <div class="container">
+      <a class="crumb" href="classes.html#downstream">Back to Downstream Bioprocessing</a>
+      <h1>Settling race</h1>
+      <p class="lede">Two particles race down a 10 cm tube. Change their size, their density and the liquid, then switch from gravity to a centrifuge.</p>
+    </div>
+  </header>
+
+  <div class="sim-wrap">
+    <div class="container">
+      <noscript><p>This simulator needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+      <div class="sim" id="sim">
+        <div class="sim-scene"><canvas id="scene" role="img" aria-label="Two tubes of settling particles, and the forces on particle A"></canvas></div>
+        <div class="sim-panel">
+          <div id="controls"></div>
+          <div id="transport"></div>
+          <dl id="readouts"></dl>
+          <p id="simNote"></p>
+          <p id="simSay" class="sr" aria-live="polite"></p>
+        </div>
+        <div class="sim-chart"><div style="position:relative"><canvas id="plot" role="img" aria-label="Settling speed against particle diameter"></canvas></div>
+        <ul class="legend" id="legend"><li style="--k:var(--s1)">Particle A (circles)</li><li class="dash" style="--k:var(--s2)">Particle B (squares)</li></ul></div>
+      </div>
+      <details class="work"><summary>Show the full calculation with these numbers (particle A)</summary><ol id="work"></ol></details>
+      <div class="sim-more">
+        <section style="padding:0" aria-labelledby="try-h">
+          <h2 id="try-h">Predict, then check</h2>
+          <ol class="tries">
+          <li>
+            <p>A is a 5 µm yeast cell. B is a 1 µm bacterium with the same density. How much slower is B?</p>
+            <button type="button" class="btn" data-set="{&quot;dA&quot;:5,&quot;rA&quot;:1100,&quot;dB&quot;:1,&quot;rB&quot;:1100,&quot;rF&quot;:1000,&quot;mu&quot;:1,&quot;Z&quot;:1,&quot;phi&quot;:0}">Set it up</button>
+            <details><summary>Check your answer</summary><p>25 times slower, because speed depends on diameter squared. The yeast needs about 20 hours and the bacterium about 21 days.</p></details>
+          </li>
+          <li>
+            <p>Put the same two in a centrifuge at 5,000 × g. How long do they take now?</p>
+            <button type="button" class="btn" data-set="{&quot;dA&quot;:5,&quot;rA&quot;:1100,&quot;dB&quot;:1,&quot;rB&quot;:1100,&quot;rF&quot;:1000,&quot;mu&quot;:1,&quot;Z&quot;:5000,&quot;phi&quot;:0}">Set it up</button>
+            <details><summary>Check your answer</summary><p>About 15 seconds and about 6 minutes. The force is 5,000 times larger, so the speed is too.</p></details>
+          </li>
+          <li>
+            <p>Can a smaller, denser particle fall exactly as fast as a larger, lighter one?</p>
+            <button type="button" class="btn" data-set="{&quot;dA&quot;:5,&quot;rA&quot;:1100,&quot;dB&quot;:7.07,&quot;rB&quot;:1050,&quot;rF&quot;:1000,&quot;mu&quot;:1,&quot;Z&quot;:1,&quot;phi&quot;:0}">Set it up</button>
+            <details><summary>Check your answer</summary><p>Yes. Here A is 5 µm and B is 7.1 µm, but B has half the density difference. Settling alone cannot separate them.</p></details>
+          </li>
+          <li>
+            <p>How could you separate two particles by density alone, whatever their size?</p>
+            <button type="button" class="btn" data-set="{&quot;dA&quot;:5,&quot;rA&quot;:1100,&quot;dB&quot;:5,&quot;rB&quot;:1200,&quot;rF&quot;:1100,&quot;mu&quot;:1,&quot;Z&quot;:5000,&quot;phi&quot;:0}">Set it up</button>
+            <details><summary>Check your answer</summary><p>Match the liquid’s density to one of them. A stops because its density equals the liquid’s, while B keeps falling. This is isopycnic separation.</p></details>
+          </li>
+          </ol>
+        </section>
+        <section style="padding:0" aria-labelledby="why-h">
+          <h2 id="why-h">What is happening</h2>
+          <p>A falling particle quickly reaches a steady speed, where drag plus buoyancy balance its weight. For small spheres that speed is given by Stokes’ law.</p><div class="eq"><i>v</i> = <i>d</i>² (<i>ρ<sub>p</sub></i> − <i>ρ<sub>f</sub></i>) <i>g</i> / 18<i>μ</i></div><p>In a centrifuge, multiply <i>g</i> by the number of <i>g</i> you set. When particles are crowded they slow each other down. This is hindered settling, and <i>φ</i> is the share of the volume that is solid.</p><div class="eq"><i>v</i><sub>hindered</sub> = <i>v</i> (1 − <i>φ</i>)<sup>4.65</sup></div><p>Always check the Reynolds number. Stokes’ law needs <i>Re</i> = <i>ρ<sub>f</sub> v d / μ</i> below about 0.2.</p>
+          <h3>What this model leaves out</h3>
+          <ul class="limits"><li>Particles are smooth spheres. Rod-shaped bacteria settle a little differently.</li><li>The centrifuge force is the same all the way down the tube. In a real rotor it grows with radius.</li><li>Very small particles are also jostled by Brownian motion, which is left out.</li></ul>
+          <h3>Go further</h3>
+          <ul class="go"><li><a href="downstream-materials/lec-06-sedimentation.pdf" target="_blank" rel="noopener">Lecture 6: Settling and sedimentation</a></li><li><a href="quiz-downstream-sedimentation.html">Take the settling quiz</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=6"></script>
+  <script src="sims/physics.js?v=1"></script>
+  <script src="sims/core.js?v=1"></script>
+  <script src="sims/settling.js?v=1"></script>
+</body>
+</html>
