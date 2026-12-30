@@ -34,12 +34,16 @@ function decode(s) {
 function extractPublications(html) {
   const m = html.match(/const publications\s*=\s*(\[[\s\S]*?\]);/);
   if (!m) return "";
-  const rows = [...m[1].matchAll(/\{\s*title:\s*"((?:[^"\\]|\\.)*)",\s*journal:\s*"((?:[^"\\]|\\.)*)",\s*year:\s*(\d+),\s*citations:\s*(\d+)\s*\}/g)];
+  const rows = [...m[1].matchAll(/\{\s*title:\s*"((?:[^"\\]|\\.)*)",\s*journal:\s*"((?:[^"\\]|\\.)*)",\s*year:\s*(\d+),\s*citations:\s*(\d+)([^}]*)\}/g)];
   const unescape = (s) => JSON.parse(`"${s}"`);
   const lines = rows
-    .map(([, t, j, y, c]) => ({ t: unescape(t), j: unescape(j), y: +y, c: +c }))
+    .map(([, t, j, y, c, extra]) => ({ doi: extra.match(/\bdoi:\s*"([^"]+)"/)?.[1], t: unescape(t), j: unescape(j), y: +y, c: +c }))
     .sort((a, b) => b.y - a.y || b.c - a.c)
-    .map((p) => `- ${p.t}. ${p.j} (${p.y}). Citations listed on site: ${p.c}.`);
+    .map((p) => {
+      const doi = p.doi ? ` https://doi.org/${p.doi}` : "";
+      const citations = p.c || !p.doi ? ` Citations listed on site: ${p.c}.` : "";
+      return `- ${p.t} (${p.y}). ${p.j}.${doi}${citations}`;
+    });
   return lines.length ? `\nPublication list (${lines.length} items, newest first):\n${lines.join("\n")}\n` : "";
 }
 

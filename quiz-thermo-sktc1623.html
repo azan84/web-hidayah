@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="Icon.png" />
-  <link rel="apple-touch-icon" href="Icon.png" />
+  <link rel="icon" type="image/png" href="icon-256.png" />
+  <link rel="apple-touch-icon" href="icon-256.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thermodynamics Quiz (SKTU 1133) | Dr. Nur Hidayah Zainan</title>
   <meta name="description" content="Kahoot-style quiz on Chapters 1 and 2 of Thermodynamics (SKTU 1133). Play fast, answer correctly, and compete for the top spot on the leaderboard." />
@@ -11,10 +11,11 @@
   <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hidayah.biomechemical.com/quiz-thermo-sktc1623.html" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 
   <!-- Firebase SDK (compat build for simpler inline scripting) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -22,543 +23,40 @@
   <!-- Quiz config (Firebase keys etc.) -->
   <script src="quiz-config.js?v=1"></script>
 
-  <style>
-    /* ===== Quiz-specific styles ===== */
-    :root {
-      --q-red: #e21b3c;
-      --q-blue: #1368ce;
-      --q-yellow: #d89e00;
-      --q-green: #26890c;
-      --q-purple: #6f42c1;
-    }
-    body.quiz-body {
-      background: linear-gradient(135deg,#46178f 0%,#864cbf 50%,#b06ab3 100%);
-      min-height: 100vh;
-      font-family: 'Poppins','Inter',sans-serif;
-      color: #fff;
-      overflow-x: hidden;
-    }
-    .quiz-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .quiz-topbar {
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:20px;
-      flex-wrap:wrap;
-      gap:10px;
-    }
-    .quiz-topbar a.back-link {
-      color:#fff;
-      text-decoration:none;
-      background:rgba(255,255,255,0.15);
-      padding:8px 16px;
-      border-radius:30px;
-      font-weight:600;
-      font-size:14px;
-      backdrop-filter: blur(8px);
-      transition:all .2s;
-    }
-    .quiz-topbar a.back-link:hover{background:rgba(255,255,255,0.25);transform:translateX(-3px);}
-    .quiz-logo{
-      font-weight:800;
-      font-size:18px;
-      letter-spacing:1px;
-      text-shadow:0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    /* ===== Screens ===== */
-    .screen{
-      background:#fff;
-      color:#23272a;
-      border-radius:28px;
-      box-shadow:0 20px 60px rgba(0,0,0,0.35);
-      padding:40px;
-      animation: pop .4s cubic-bezier(.2,1.4,.5,1);
-    }
-    @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-    .screen.hidden,.feedback-screen.hidden{display:none;}
-    .screen h1{
-      font-size:clamp(28px,5vw,44px);
-      font-weight:800;
-      text-align:center;
-      margin:0 0 10px;
-      color:#46178f;
-      font-family:'Poppins',sans-serif;
-    }
-    .screen .sub{
-      text-align:center;
-      color:#6b6f73;
-      font-size:16px;
-      margin-bottom:30px;
-    }
-
-    /* ===== Start screen ===== */
-    .start-badge{
-      display:inline-block;
-      background:linear-gradient(135deg,#46178f,#864cbf);
-      color:#fff;
-      padding:6px 16px;
-      border-radius:20px;
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:1px;
-      margin-bottom:10px;
-    }
-    .start-meta{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:14px;
-      margin:20px 0 28px;
-    }
-    .meta-pill{
-      background:#f5f3ff;
-      border:2px solid #ede9fe;
-      border-radius:16px;
-      padding:14px;
-      text-align:center;
-    }
-    .meta-pill .n{
-      font-size:22px;
-      font-weight:800;
-      color:#46178f;
-      line-height:1;
-    }
-    .meta-pill .l{
-      font-size:11px;
-      color:#6b6f73;
-      text-transform:uppercase;
-      letter-spacing:.8px;
-      margin-top:4px;
-    }
-    .name-input{
-      display:block;
-      width:100%;
-      padding:16px 20px;
-      font-size:18px;
-      border:3px solid #ede9fe;
-      border-radius:16px;
-      font-family:inherit;
-      font-weight:600;
-      text-align:center;
-      transition:all .2s;
-      box-sizing:border-box;
-    }
-    .name-input:focus{outline:none;border-color:#46178f;box-shadow:0 0 0 4px rgba(70,23,143,0.1);}
-    .start-btn{
-      display:block;
-      width:100%;
-      margin-top:16px;
-      padding:18px;
-      font-size:20px;
-      font-weight:800;
-      background:linear-gradient(135deg,#46178f,#864cbf);
-      color:#fff;
-      border:none;
-      border-radius:16px;
-      cursor:pointer;
-      font-family:inherit;
-      box-shadow:0 8px 20px rgba(70,23,143,0.35);
-      transition:all .2s;
-      letter-spacing:1px;
-    }
-    .start-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(70,23,143,0.45);}
-    .start-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-
-    .how-to{
-      margin-top:30px;
-      padding:20px;
-      background:#fafaff;
-      border-radius:16px;
-      border-left:5px solid #46178f;
-    }
-    .how-to h3{margin:0 0 10px;color:#46178f;font-size:16px;}
-    .how-to ul{margin:0;padding-left:20px;font-size:14px;color:#4a4e53;line-height:1.8;}
-
-    /* ===== Play screen ===== */
-    .play-header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:20px;
-      flex-wrap:wrap;
-      gap:10px;
-    }
-    .q-counter{
-      background:#46178f;
-      color:#fff;
-      padding:8px 18px;
-      border-radius:20px;
-      font-weight:700;
-      font-size:14px;
-    }
-    .q-score{
-      background:#26890c;
-      color:#fff;
-      padding:8px 18px;
-      border-radius:20px;
-      font-weight:700;
-      font-size:14px;
-    }
-    .timer-ring{
-      position:relative;
-      width:80px;
-      height:80px;
-    }
-    .timer-ring svg{transform:rotate(-90deg);}
-    .timer-ring circle{fill:none;stroke-width:8;}
-    .timer-ring .bg{stroke:#ede9fe;}
-    .timer-ring .fg{
-      stroke:#46178f;
-      stroke-linecap:round;
-      stroke-dasharray:226.2;
-      stroke-dashoffset:0;
-      transition:stroke-dashoffset 1s linear, stroke .3s;
-    }
-    .timer-ring .t{
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-weight:800;
-      font-size:26px;
-      color:#46178f;
-    }
-
-    .question-box{
-      background:#fafaff;
-      border-radius:20px;
-      padding:30px;
-      margin-bottom:24px;
-      text-align:center;
-      border:2px solid #ede9fe;
-    }
-    .q-chapter{
-      display:inline-block;
-      font-size:12px;
-      font-weight:700;
-      color:#864cbf;
-      text-transform:uppercase;
-      letter-spacing:1px;
-      margin-bottom:10px;
-    }
-    .q-text{
-      font-size:clamp(18px,2.6vw,26px);
-      font-weight:700;
-      color:#23272a;
-      line-height:1.4;
-      margin:0;
-    }
-
-    .answer-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-    }
-    .answer-btn{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      padding:22px 20px;
-      font-size:17px;
-      font-weight:700;
-      color:#fff;
-      border:none;
-      border-radius:16px;
-      cursor:pointer;
-      font-family:inherit;
-      text-align:left;
-      box-shadow:0 6px 0 rgba(0,0,0,0.2);
-      transition:all .15s;
-      min-height:80px;
-    }
-    .answer-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,0.2);}
-    .answer-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 4px 0 rgba(0,0,0,0.2);}
-    .answer-btn:disabled{cursor:not-allowed;}
-    .answer-btn.dim{opacity:.35;}
-    .answer-btn.correct{
-      background:#26890c !important;
-      animation: pulse 0.6s ease;
-      opacity:1 !important;
-    }
-    .answer-btn.wrong{
-      background:#858585 !important;
-      opacity:.55;
-    }
-    @keyframes pulse{
-      0%,100%{transform:scale(1);}
-      50%{transform:scale(1.05);}
-    }
-    .answer-btn .shape{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      width:36px;
-      height:36px;
-      font-size:22px;
-      font-weight:900;
-      flex-shrink:0;
-    }
-    .btn-red{background:var(--q-red);}
-    .btn-blue{background:var(--q-blue);}
-    .btn-yellow{background:var(--q-yellow);}
-    .btn-green{background:var(--q-green);}
-
-    /* ===== Feedback screen ===== */
-    .feedback-screen{
-      background:#fff;
-      color:#23272a;
-      border-radius:28px;
-      box-shadow:0 20px 60px rgba(0,0,0,0.35);
-      padding:40px;
-      text-align:center;
-      animation: pop .4s cubic-bezier(.2,1.4,.5,1);
-    }
-    .feedback-screen .emoji{font-size:80px;line-height:1;margin-bottom:14px;}
-    .feedback-screen h2{
-      font-size:36px;
-      font-weight:800;
-      margin:0 0 6px;
-    }
-    .feedback-screen h2.right{color:#26890c;}
-    .feedback-screen h2.wrong{color:#e21b3c;}
-    .feedback-screen h2.timeup{color:#d89e00;}
-    .feedback-screen .explain{
-      max-width:640px;
-      margin:18px auto 24px;
-      color:#4a4e53;
-      font-size:16px;
-      line-height:1.6;
-      background:#fafaff;
-      border-radius:14px;
-      padding:16px 20px;
-      text-align:left;
-    }
-    .feedback-screen .explain strong{color:#46178f;}
-    .points-earned{
-      display:inline-block;
-      background:linear-gradient(135deg,#26890c,#4caf50);
-      color:#fff;
-      font-size:26px;
-      font-weight:800;
-      padding:10px 26px;
-      border-radius:30px;
-      margin:10px 0;
-    }
-    .points-earned.zero{background:linear-gradient(135deg,#858585,#a0a0a0);}
-    .total-score{
-      font-size:15px;
-      color:#6b6f73;
-      margin-top:10px;
-    }
-    .total-score strong{color:#46178f;font-size:20px;}
-
-    /* ===== End screen ===== */
-    .final-trophy{
-      text-align:center;
-      margin-bottom:30px;
-    }
-    .final-trophy .emoji{font-size:100px;line-height:1;}
-    .final-score{
-      text-align:center;
-      margin-bottom:30px;
-    }
-    .final-score .big{
-      font-size:72px;
-      font-weight:800;
-      color:#46178f;
-      line-height:1;
-      font-family:'Poppins',sans-serif;
-    }
-    .final-score .label{
-      font-size:14px;
-      color:#6b6f73;
-      text-transform:uppercase;
-      letter-spacing:1.5px;
-      margin-top:6px;
-    }
-    .final-stats{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:14px;
-      margin-bottom:30px;
-    }
-    .stat-tile{
-      background:#fafaff;
-      border-radius:14px;
-      padding:14px;
-      text-align:center;
-      border:2px solid #ede9fe;
-    }
-    .stat-tile .v{font-size:22px;font-weight:800;color:#46178f;}
-    .stat-tile .k{font-size:11px;color:#6b6f73;text-transform:uppercase;letter-spacing:.8px;margin-top:4px;}
-
-    .leaderboard{
-      background:#fafaff;
-      border-radius:20px;
-      padding:24px;
-      border:2px solid #ede9fe;
-      margin-bottom:20px;
-    }
-    .leaderboard h3{
-      margin:0 0 16px;
-      color:#46178f;
-      font-size:20px;
-      text-align:center;
-      font-weight:800;
-    }
-    .lb-empty{text-align:center;color:#9ca0a4;font-style:italic;padding:20px;}
-    .lb-row{
-      display:grid;
-      grid-template-columns:40px 1fr auto;
-      align-items:center;
-      gap:12px;
-      padding:12px 14px;
-      background:#fff;
-      border-radius:12px;
-      margin-bottom:8px;
-      transition:transform .15s;
-      border:2px solid transparent;
-    }
-    .lb-row.you{
-      background:linear-gradient(135deg,#fff7ed,#fef3c7);
-      border-color:#f59e0b;
-      transform:scale(1.02);
-    }
-    .lb-row.gold{background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#f59e0b;}
-    .lb-row.silver{background:linear-gradient(135deg,#f3f4f6,#e5e7eb);border-color:#9ca3af;}
-    .lb-row.bronze{background:linear-gradient(135deg,#fed7aa,#fdba74);border-color:#ea580c;}
-    .lb-rank{
-      font-weight:800;
-      font-size:18px;
-      color:#46178f;
-      text-align:center;
-    }
-    .lb-rank.medal{font-size:22px;}
-    .lb-name{
-      font-weight:700;
-      color:#23272a;
-      font-size:15px;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    }
-    .lb-name small{display:block;font-weight:500;color:#6b6f73;font-size:11px;}
-    .lb-score{
-      font-weight:800;
-      color:#46178f;
-      font-size:18px;
-    }
-
-    .end-buttons{display:flex;gap:12px;flex-wrap:wrap;}
-    .end-buttons button, .end-buttons a{
-      flex:1;
-      min-width:140px;
-      padding:14px 20px;
-      font-size:15px;
-      font-weight:700;
-      border-radius:14px;
-      border:none;
-      cursor:pointer;
-      font-family:inherit;
-      text-decoration:none;
-      text-align:center;
-      transition:all .2s;
-    }
-    .btn-primary{
-      background:linear-gradient(135deg,#46178f,#864cbf);
-      color:#fff;
-    }
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(70,23,143,0.35);}
-    .btn-secondary{
-      background:#ede9fe;
-      color:#46178f;
-    }
-    .btn-secondary:hover{background:#ddd6fe;}
-    .btn-danger{
-      background:#fee2e2;
-      color:#e21b3c;
-    }
-    .btn-danger:hover{background:#fecaca;}
-
-    /* ===== Confetti ===== */
-    .confetti{
-      position:fixed;
-      pointer-events:none;
-      inset:0;
-      overflow:hidden;
-      z-index:99;
-    }
-    .confetti span{
-      position:absolute;
-      top:-20px;
-      width:10px;
-      height:14px;
-      opacity:.9;
-      animation: fall linear forwards;
-    }
-    @keyframes fall{
-      to{transform:translateY(110vh) rotate(720deg);opacity:0;}
-    }
-
-    /* Mobile */
-    @media (max-width:640px){
-      .quiz-wrap{padding:20px 12px 60px;}
-      .screen{padding:26px 20px;border-radius:20px;}
-      .start-meta{grid-template-columns:1fr 1fr 1fr;gap:8px;}
-      .answer-grid{grid-template-columns:1fr;}
-      .answer-btn{min-height:64px;padding:16px;font-size:15px;}
-      .timer-ring{width:60px;height:60px;}
-      .timer-ring .t{font-size:20px;}
-      .final-score .big{font-size:56px;}
-      .final-stats{grid-template-columns:1fr 1fr 1fr;gap:8px;}
-      .stat-tile .v{font-size:18px;}
-    }
-  </style>
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <link rel="stylesheet" href="quiz-styles.css?v=3" />
 </head>
 <body class="quiz-body">
 
   <div class="quiz-wrap">
     <div class="quiz-topbar">
-      <a href="classes.html#thermodynamics" class="back-link">&larr; Back to Course</a>
-      <div class="quiz-logo">THERMO <span style="opacity:.7;">QUIZ</span></div>
+      <a href="classes.html#thermodynamics" class="back-link">Back to Classes</a>
+      <div class="quiz-logo">Dr. Nur Hidayah Zainan</div>
     </div>
 
     <!-- ===== START SCREEN ===== -->
     <div class="screen" id="startScreen">
-      <div style="text-align:center;">
-        <span class="start-badge">SKTU 1133 &middot; Chapters 1 &amp; 2</span>
-        <span id="backendBadge" class="start-badge" style="margin-left:6px;background:linear-gradient(135deg,#6b7280,#9ca3af);">&#128190; Local &middot; this device only</span>
-      </div>
+      <p class="start-badges"><span class="start-badge">SKTU 1133 &middot; Chapters 1 &amp; 2</span> <span id="backendBadge" class="start-badge is-local">Scores saved on this device</span></p>
       <h1>Thermodynamics Quiz</h1>
-      <p class="sub">Introduction, Basic Concepts &amp; Energy Transfer &mdash; test your speed and knowledge!</p>
+      <p class="sub">Introduction, Basic Concepts &amp; Energy Transfer.</p>
 
       <div class="start-meta">
         <div class="meta-pill"><div class="n" id="qCount">12</div><div class="l">Questions</div></div>
-        <div class="meta-pill"><div class="n">20s</div><div class="l">Per Question</div></div>
-        <div class="meta-pill"><div class="n">1000</div><div class="l">Max Points</div></div>
+        <div class="meta-pill"><div class="n">20s</div><div class="l">Per question</div></div>
+        <div class="meta-pill"><div class="n">1000</div><div class="l">Max points</div></div>
       </div>
 
-      <label for="playerName" style="display:block;text-align:center;color:#46178f;font-weight:700;margin-bottom:10px;font-size:15px;">Enter your nickname to begin</label>
+      <label for="playerName" class="name-label">Enter your nickname to begin</label>
       <input type="text" id="playerName" class="name-input" placeholder="Your nickname" maxlength="20" autocomplete="off" />
-      <button id="startBtn" class="start-btn" disabled>START QUIZ &rarr;</button>
-      <button id="viewLbBtn" type="button" style="display:block;width:100%;margin-top:10px;padding:14px;font-size:15px;font-weight:700;background:#ede9fe;color:#46178f;border:none;border-radius:14px;cursor:pointer;font-family:inherit;">&#127942; View Leaderboard</button>
+      <button id="startBtn" class="start-btn" disabled>Start quiz</button>
+      <button id="viewLbBtn" type="button" class="btn-secondary">View leaderboard</button>
 
       <div class="how-to">
-        <h3>&#127919; How scoring works (just like Kahoot!)</h3>
+        <h2>How scoring works</h2>
         <ul>
           <li><strong>Correct answer</strong> = up to <strong>1000 points</strong> per question</li>
           <li><strong>The faster you answer, the more points you earn</strong></li>
           <li>Wrong answer or timeout = 0 points</li>
-          <li>Top scores are saved to the leaderboard on this device</li>
+          <li id="lbRule">Top scores are saved on this device</li>
         </ul>
       </div>
     </div>
@@ -574,7 +72,7 @@
           </svg>
           <div class="t" id="timerT">20</div>
         </div>
-        <div class="q-score" id="qScore">&#11088; 0 pts</div>
+        <div class="q-score" id="qScore">0 points</div>
       </div>
 
       <div class="question-box">
@@ -589,17 +87,16 @@
 
     <!-- ===== LEADERBOARD-ONLY SCREEN ===== -->
     <div class="screen hidden" id="lbScreen">
-      <div style="text-align:center;"><div style="font-size:70px;line-height:1;margin-bottom:6px;">&#127942;</div></div>
-      <h1>Leaderboard</h1>
+      <h2>Leaderboard</h2>
       <p class="sub" id="lbSub">Top 10 scores saved on this device</p>
       <div class="leaderboard" style="margin-bottom:20px;">
         <div id="lbScreenList"></div>
       </div>
       <div class="end-buttons">
-        <button class="btn-primary" id="lbBackBtn">&larr; Back</button>
-        <button class="btn-danger" id="lbResetBtn">Reset Leaderboard</button>
+        <button class="btn-primary" id="lbBackBtn">Back</button>
+        <button class="btn-danger" id="lbResetBtn">Reset leaderboard</button>
       </div>
-      <p id="lbNote" style="text-align:center;color:#6b6f73;font-size:12px;margin-top:18px;line-height:1.5;">
+      <p id="lbNote" class="lb-note">
         <strong>Note:</strong> scores are saved only in <em>this browser on this device</em>.
         Students playing on their own devices have their own separate leaderboards.
       </p>
@@ -617,29 +114,29 @@
     <!-- ===== END SCREEN ===== -->
     <div class="screen hidden" id="endScreen">
       <div class="final-trophy"><div class="emoji" id="finalEmoji">&#127942;</div></div>
-      <h1 id="finalTitle">Quiz Complete!</h1>
+      <h2 id="finalTitle">Quiz complete</h2>
       <p class="sub" id="finalSub">Well done, <span id="finalName">player</span>!</p>
 
       <div class="final-score">
         <div class="big" id="finalScore">0</div>
-        <div class="label">Total Points</div>
+        <div class="label">Total points</div>
       </div>
 
       <div class="final-stats">
         <div class="stat-tile"><div class="v" id="statCorrect">0 / 12</div><div class="k">Correct</div></div>
         <div class="stat-tile"><div class="v" id="statAccuracy">0%</div><div class="k">Accuracy</div></div>
-        <div class="stat-tile"><div class="v" id="statAvg">0.0s</div><div class="k">Avg Time</div></div>
+        <div class="stat-tile"><div class="v" id="statAvg">0.0s</div><div class="k">Average time</div></div>
       </div>
 
       <div class="leaderboard">
-        <h3>&#127942; Top 10 Leaderboard</h3>
+        <h3>Top 10</h3>
         <div id="leaderboardList"></div>
       </div>
 
       <div class="end-buttons">
-        <button class="btn-primary" onclick="window.location.reload()">Play Again</button>
-        <a class="btn-secondary" href="classes.html#thermodynamics">Back to Course</a>
-        <button class="btn-danger" id="resetLbBtn">Reset Leaderboard</button>
+        <button class="btn-primary" onclick="window.location.reload()">Play again</button>
+        <a class="btn-secondary" href="classes.html#thermodynamics">Back to Classes</a>
+        <button class="btn-danger" id="resetLbBtn">Reset leaderboard</button>
       </div>
     </div>
   </div>
@@ -925,11 +422,11 @@
     const note = document.getElementById('lbNote');
     if(badge){
       if(firebaseReady){
-        badge.innerHTML = '&#128308; LIVE &middot; shared leaderboard';
-        badge.style.background = 'linear-gradient(135deg,#26890c,#4caf50)';
+        badge.textContent = 'Shared class leaderboard';
+        badge.classList.remove('is-local');
       } else {
-        badge.innerHTML = '&#128190; Local &middot; this device only';
-        badge.style.background = 'linear-gradient(135deg,#6b7280,#9ca3af)';
+        badge.textContent = 'Scores saved on this device';
+        badge.classList.add('is-local');
       }
     }
     if(note){
@@ -939,6 +436,8 @@
         note.innerHTML = '<strong>Note:</strong> scores are saved only in <em>this browser on this device</em>. Students on their own devices have their own separate leaderboards.';
       }
     }
+    const rule = document.getElementById('lbRule');
+    if(rule) rule.textContent = firebaseReady ? 'Top scores appear on the shared class leaderboard' : 'Top scores are saved on this device';
     const sub = document.getElementById('lbSub');
     if(sub){
       sub.textContent = firebaseReady
@@ -971,7 +470,7 @@
     state.questionStart = performance.now();
 
     $('qCounter').textContent = `Question ${state.idx+1} / ${TOTAL_QUESTIONS}`;
-    $('qScore').innerHTML = `&#11088; ${state.score} pts`;
+    $('qScore').innerHTML = `${state.score} points`;
     $('qChapter').innerHTML = q.chapter;
     $('qText').innerHTML = q.q;
 
@@ -1009,8 +508,8 @@
     const circ = 2 * Math.PI * 36; // 226.19
     $('timerFg').style.strokeDasharray = circ;
     $('timerFg').style.strokeDashoffset = circ * (1 - pct);
-    $('timerFg').style.stroke = t <= 5 ? '#e21b3c' : (t <= 10 ? '#d89e00' : '#46178f');
-    $('timerT').style.color = t <= 5 ? '#e21b3c' : (t <= 10 ? '#d89e00' : '#46178f');
+    $('timerFg').style.stroke = t <= 5 ? 'var(--q-bad)' : (t <= 10 ? 'var(--color-amber)' : 'var(--color-primary)');
+    $('timerT').style.color = t <= 5 ? 'var(--q-bad)' : (t <= 10 ? 'var(--color-amber)' : 'var(--color-primary)');
   }
 
   function handleAnswer(choice){
@@ -1253,7 +752,7 @@
       const datestr = `${d.toLocaleDateString()} &middot; ${e.correct}/${e.total} &middot; avg ${e.avgTime.toFixed(1)}s`;
       return `<div class="lb-row${rowCls}">
         <div class="lb-rank${medalCls}">${medal}</div>
-        <div class="lb-name">${escapeHtml(e.name)}${isYou?' <span style="color:#f59e0b;font-weight:800;">(YOU)</span>':''}<small>${datestr}</small></div>
+        <div class="lb-name">${escapeHtml(e.name)}${isYou?' <b>(you)</b>':''}<small>${datestr}</small></div>
         <div class="lb-score">${e.score.toLocaleString()}</div>
       </div>`;
     }).join('');
@@ -1263,7 +762,7 @@
   function launchConfetti(){
     const c = $('confetti');
     c.innerHTML = '';
-    const colors = ['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf','#f59e0b'];
+    const colors = ['#e21b3c','#1368ce','#d89e00','#26890c','#195f56','#a63f14'];
     for(let i=0; i<80; i++){
       const s = document.createElement('span');
       s.style.left = Math.random()*100 + 'vw';
@@ -1276,6 +775,5 @@
     setTimeout(()=>{ c.innerHTML=''; }, 5000);
   }
   </script>
-  <script src="motion.js?v=1" defer></script>
 </body>
 </html>

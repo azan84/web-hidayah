@@ -68,6 +68,8 @@
 #ask-hidayah .aa-launcher svg { width: 20px; height: 20px; flex: none; }
 #ask-hidayah.aa-open .aa-launcher { opacity: 0; pointer-events: none; visibility: hidden; transform: scale(0.9); }
 
+#ask-hidayah.aa-away:not(.aa-open) .aa-launcher:not(:focus-visible) { opacity: 0; transform: translateY(16px); pointer-events: none; }
+
 /* Panel */
 #ask-hidayah .aa-panel {
   position: fixed; right: 20px; bottom: 20px; z-index: 9991;
@@ -163,7 +165,7 @@
 #ask-hidayah .aa-send:disabled { opacity: 0.4; cursor: default; }
 #ask-hidayah .aa-send:focus-visible { outline: 3px solid var(--aa-warm); outline-offset: 2px; }
 #ask-hidayah .aa-send svg { width: 18px; height: 18px; }
-#ask-hidayah .aa-foot { margin: 0; padding: 0 14px 10px; font-size: 11.5px; color: var(--aa-ink-3); text-align: center; background: var(--aa-bg); }
+#ask-hidayah .aa-foot { margin: 0; padding: 0 14px 10px; font-size: 12.5px; color: var(--aa-ink-3); text-align: center; background: var(--aa-bg); }
 
 #ask-hidayah .aa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

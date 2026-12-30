@@ -104,11 +104,11 @@
     const note = document.getElementById('lbNote');
     if(badge){
       if(firebaseReady){
-        badge.innerHTML = '&#128308; LIVE &middot; shared leaderboard';
-        badge.style.background = 'linear-gradient(135deg,#26890c,#4caf50)';
+        badge.textContent = 'Shared class leaderboard';
+        badge.classList.remove('is-local');
       } else {
-        badge.innerHTML = '&#128190; Local &middot; this device only';
-        badge.style.background = 'linear-gradient(135deg,#6b7280,#9ca3af)';
+        badge.textContent = 'Scores saved on this device';
+        badge.classList.add('is-local');
       }
     }
     if(note){
@@ -118,6 +118,8 @@
         note.innerHTML = '<strong>Note:</strong> scores are saved only in <em>this browser on this device</em>. Students on their own devices have their own separate leaderboards.';
       }
     }
+    const rule = document.getElementById('lbRule');
+    if(rule) rule.textContent = firebaseReady ? 'Top scores appear on the shared class leaderboard' : 'Top scores are saved on this device';
     const sub = document.getElementById('lbSub');
     if(sub){
       sub.textContent = firebaseReady
@@ -149,7 +151,7 @@
     state.questionStart = performance.now();
 
     $('qCounter').textContent = `Question ${state.idx+1} / ${TOTAL_QUESTIONS}`;
-    $('qScore').innerHTML = `&#11088; ${state.score} pts`;
+    $('qScore').innerHTML = `${state.score} points`;
     $('qChapter').innerHTML = q.chapter || '';
     $('qText').innerHTML = q.q;
 
@@ -185,8 +187,8 @@
     const circ = 2 * Math.PI * 36;
     $('timerFg').style.strokeDasharray = circ;
     $('timerFg').style.strokeDashoffset = circ * (1 - pct);
-    $('timerFg').style.stroke = t <= 5 ? '#e21b3c' : (t <= 10 ? '#d89e00' : '#46178f');
-    $('timerT').style.color = t <= 5 ? '#e21b3c' : (t <= 10 ? '#d89e00' : '#46178f');
+    $('timerFg').style.stroke = t <= 5 ? 'var(--q-bad)' : (t <= 10 ? 'var(--color-amber)' : 'var(--color-primary)');
+    $('timerT').style.color = t <= 5 ? 'var(--q-bad)' : (t <= 10 ? 'var(--color-amber)' : 'var(--color-primary)');
   }
 
   function handleAnswer(choice){
@@ -414,7 +416,7 @@
       const datestr = `${d.toLocaleDateString()} &middot; ${e.correct}/${e.total} &middot; avg ${(e.avgTime||0).toFixed(1)}s`;
       return `<div class="lb-row${rowCls}">
         <div class="lb-rank${medalCls}">${medal}</div>
-        <div class="lb-name">${escapeHtml(e.name)}${isYou?' <span style="color:#f59e0b;font-weight:800;">(YOU)</span>':''}<small>${datestr}</small></div>
+        <div class="lb-name">${escapeHtml(e.name)}${isYou?' <b>(you)</b>':''}<small>${datestr}</small></div>
         <div class="lb-score">${e.score.toLocaleString()}</div>
       </div>`;
     }).join('');
@@ -425,7 +427,7 @@
     const c = $('confetti');
     if(!c) return;
     c.innerHTML = '';
-    const colors = ['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf','#f59e0b'];
+    const colors = ['#e21b3c','#1368ce','#d89e00','#26890c','#195f56','#a63f14'];
     for(let i=0; i<80; i++){
       const s = document.createElement('span');
       s.style.left = Math.random()*100 + 'vw';

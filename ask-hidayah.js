@@ -29,7 +29,7 @@
   // Stylesheet lives next to this script, so it works from any page.
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('ask-hidayah.css?v=1', siteRoot).href;
+  css.href = new URL('ask-hidayah.css?v=2', siteRoot).href;
   document.head.appendChild(css);
 
   var root = document.createElement('div');
@@ -57,6 +57,15 @@
       '<p class="aa-foot">AI assistant · can make mistakes — check the linked pages.</p>' +
     '</div>';
   document.body.appendChild(root);
+
+  // Step aside while the visitor reads down the page; come back on the way up.
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    root.classList.toggle('aa-away', y > lastY && y > 160);
+    lastY = y;
+  }, { passive: true });
 
   var launcher = root.querySelector('.aa-launcher');
   var panel = root.querySelector('.aa-panel');

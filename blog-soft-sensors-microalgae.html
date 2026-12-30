@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="Icon.png" />
-  <link rel="apple-touch-icon" href="Icon.png" />
+  <link rel="icon" type="image/png" href="icon-256.png" />
+  <link rel="apple-touch-icon" href="icon-256.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can We Trust a &ldquo;Smart&rdquo; Sensor in an Algae Tank? | Dr. Nur Hidayah Zainan</title>
   <meta name="description" content="A plain-language guide to our new Algal Research review on soft sensors for growing microalgae: why high accuracy scores can mislead and why sensor placement matters." />
@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="motion.css?v=2" />
 </head>
 <body>
 
@@ -60,24 +60,18 @@
   <article class="blog-post">
     <div class="blog-post-container">
 
-      <a href="blog.html" class="blog-back">&larr; Back to Blog</a>
+      <a href="blog.html" class="blog-back">Back to Blog</a>
 
       <header class="blog-post-header">
         <div class="blog-meta">
           <span class="blog-tag">New Paper</span>
-          <span class="blog-date">December 2026 &middot; 9 min read</span>
+          <span>December 2026</span>
+          <span>9 min read</span>
         </div>
-        <h1><span class="m-line"><span>Can We Trust a &ldquo;Smart&rdquo; Sensor in an Algae Tank? What Our New Review Found</span></span></h1>
-        <div class="underline-accent"></div>
+        <h1>Can We Trust a &ldquo;Smart&rdquo; Sensor in an Algae Tank? What Our New Review Found</h1>
       </header>
 
-      <div class="blog-post-hero">
-        <span class="hero-decor d1">&#129440;</span>
-        <span class="hero-decor d2">&#128161;</span>
-        <span class="hero-decor d3">&#127807;</span>
-        <span class="hero-decor d4">&#128202;</span>
-        <span class="hero-main">&#128225;</span>
-      </div>
+      <div class="blog-cover"><svg viewBox="0 0 480 240" aria-hidden="true"><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sim-steel)" d="M104 52V172a18 18 0 0 0 18 18H206a18 18 0 0 0 18-18V52"/><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--s1)" d="M106 84q15-9 29 0t29 0t29 0t29 0"/><circle cx="130" cy="112" r="6" style="fill:var(--s1)"/><circle cx="152" cy="164" r="6" style="fill:var(--s1)"/><circle cx="176" cy="106" r="6" style="fill:var(--s1)"/><circle cx="200" cy="160" r="6" style="fill:var(--s1)"/><circle cx="128" cy="158" r="5" style="fill:var(--s1)"/><circle cx="190" cy="132" r="5" style="fill:var(--s1)"/><circle cx="158" cy="136" r="5" style="fill:var(--s1)"/><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--s2)" d="M48 120H74M48 108v24"/><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--s2)" d="M84 120h12M112 120h10M140 120h8M168 120h10M204 120h10M232 120h12"/><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sim-steel)" d="M254 104h14v32h-14z"/><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sim-steel)" d="M316 56V180H444"/><path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--s1)" d="M328 164C352 160 362 138 376 112S408 78 434 74"/><circle cx="338" cy="158" r="5" style="fill:var(--s2)"/><circle cx="362" cy="142" r="5" style="fill:var(--s2)"/><circle cx="380" cy="98" r="5" style="fill:var(--s2)"/><circle cx="410" cy="86" r="5" style="fill:var(--s2)"/></svg></div>
 
       <div class="blog-content">
 
@@ -127,23 +121,18 @@
 
         <p><strong>A fancier model is not automatically a better one.</strong> Some simple methods did just as well as complicated AI models in controlled conditions. The best choice depends on the type of data and the question you are asking.</p>
 
-        <div class="blog-divider">&#127807; &middot; &#128225; &middot; &#127807;</div>
-
         <h2>What we found: four big lessons</h2>
 
         <div class="blog-stats">
           <div class="blog-stat">
-            <span class="stat-emoji">&#127919;</span>
             <span class="stat-big">0.968</span>
             <span class="stat-desc">Accuracy score (R&sup2;) of one Raman model in the lab, before it dropped sharply in a bigger reactor</span>
           </div>
           <div class="blog-stat">
-            <span class="stat-emoji">&#128207;</span>
             <span class="stat-big">0.59 vs 0.97</span>
             <span class="stat-desc">Two very different scores from the same size of error, tested over two different ranges</span>
           </div>
           <div class="blog-stat">
-            <span class="stat-emoji">&#128205;</span>
             <span class="stat-big">R(x)</span>
             <span class="stat-desc">A new &ldquo;placement score&rdquo; we propose for choosing where to put a sensor</span>
           </div>
@@ -205,8 +194,6 @@
 
         <p>We also noticed that very few studies have measured how much a monitoring system actually improves productivity or profit. The economic benefit is still mostly unknown.</p>
 
-        <div class="blog-divider">&#10024; &middot; &#128221; &middot; &#10024;</div>
-
         <h2>Our suggestion: a simple checklist for researchers</h2>
 
         <p>To make studies easier to compare and trust, we put together a reporting checklist. In plain terms, every soft-sensor study should clearly say:</p>
@@ -228,14 +215,14 @@
 
       </div>
 
-      <div class="blog-footer-card clay">
+      <div class="blog-footer-card card">
         <p><strong>Want to know more?</strong> This post is a simplified summary. For the full details, figures, tables and references, please read the original paper:</p>
         <p class="blog-citation">Baharin, N.M.K., Sapardi, M.A.M., Ismadi, M.-Z.P., Shamsuddin, R., &amp; Zainan, N.H. (2027). Soft sensors for microalgal cultivation: From sensing and machine learning to validation, sensor placement, and practical use. <em>Algal Research</em>, 101, 105112.</p>
-        <a href="https://doi.org/10.1016/j.algal.2026.105112" class="blog-read-more" target="_blank" rel="noopener">https://doi.org/10.1016/j.algal.2026.105112 <span class="arrow">&rarr;</span></a>
+        <a href="https://doi.org/10.1016/j.algal.2026.105112" class="blog-read-more" target="_blank" rel="noopener">https://doi.org/10.1016/j.algal.2026.105112</a>
       </div>
 
-      <div style="text-align:center; margin-top: 2.5rem;">
-        <a href="blog.html" class="blog-back">&larr; Back to Blog</a>
+      <div>
+        <a href="blog.html" class="blog-back">Back to Blog</a>
       </div>
 
     </div>
@@ -245,8 +232,8 @@
     <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
   </footer>
 
-  <script src="script.js?v=6"></script>
-  <script src="motion.js?v=1" defer></script>
-  <script src="ask-hidayah.js?v=1" defer></script>
+  <script src="script.js?v=7"></script>
+  <script src="motion.js?v=2" defer></script>
+  <script src="ask-hidayah.js?v=2" defer></script>
 </body>
 </html>

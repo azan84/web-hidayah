@@ -1,12 +1,8 @@
 /* =========================================================================
-   motion.js — "Bloom" motion layer (pairs with motion.css)
-   · Bioluminescent plankton: the cursor leaves a glowing wake; a click
-     sets off a bloom (like dinoflagellates disturbed at night)
-   · Hero algae shy away from the cursor
-   · Cards: spotlight that follows the cursor + breathing membrane
-   · Sedimentation reveal for JS-rendered cards (blog list)
-   · Tubular photobioreactor in the footer
-   Vanilla, no dependencies. Reduced motion → nothing hidden, nothing moves.
+   motion.js — bioluminescent plankton on the home page (pairs with motion.css)
+   The cursor leaves a glowing wake; a click sets off a bloom, like
+   dinoflagellates disturbed at night. Home page only, so nothing moves over
+   text people are reading. Reduced motion or touch → nothing runs.
    ========================================================================= */
 (function () {
   'use strict';
@@ -15,111 +11,12 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   var root = document.documentElement;
-  var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
   var isDark = function () {
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : darkQuery.matches;
   };
 
-  // ---------- Cards: spotlight + membrane ----------
-  var CARDS = '.research-card, .quick-card, .blog-card, .grant-card, .sup-card, .course-card, .stat-card, .gallery-item, .about-card';
-  var BREATHE = '.research-card, .quick-card, .blog-card, .grant-card, .sup-card, .course-card';
-  function cellify(el) {
-    if (el.classList.contains('m-cell')) return;
-    el.classList.add('m-cell');
-    if (el.matches(BREATHE)) el.classList.add('m-breathe');
-  }
-  $$(CARDS).forEach(cellify);
-
-  if (fine) {
-    var spot = null, sx = 0, sy = 0, sraf = 0;
-    var paintSpot = function () {
-      sraf = 0;
-      if (!spot) return;
-      var r = spot.getBoundingClientRect();
-      spot.style.setProperty('--mx', (sx - r.left).toFixed(1) + 'px');
-      spot.style.setProperty('--my', (sy - r.top).toFixed(1) + 'px');
-    };
-    document.addEventListener('pointermove', function (e) {
-      spot = e.target.closest ? e.target.closest('.m-cell') : null;
-      if (!spot) return;
-      sx = e.clientX; sy = e.clientY;
-      if (!sraf) sraf = requestAnimationFrame(paintSpot);
-    }, { passive: true });
-  }
-
-  // ---------- Sedimentation for cards rendered by script (blog list) ----------
-  var settleTargets = $$('#blogGrid > *, .blog-grid > .blog-card').filter(function (el) {
-    return !el.closest('.reveal, .reveal-child');
-  });
-  if (!reduce && 'IntersectionObserver' in window && settleTargets.length) {
-    var settleObs = new IntersectionObserver(function (entries) {
-      var hits = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
-      hits.forEach(function (el, i) {
-        settleObs.unobserve(el);
-        el.style.setProperty('--m-d', Math.min(i, 6) * 80 + 'ms');
-        el.classList.add('m-settle');
-        el.classList.remove('m-wait');
-        setTimeout(function () { el.classList.remove('m-settle'); el.style.removeProperty('--m-d'); }, 1600);
-      });
-    }, { threshold: 0 });
-    settleTargets.forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) return;   // already in view: leave it alone
-      el.classList.add('m-wait');
-      el.addEventListener('focusin', function () { el.classList.remove('m-wait'); }, { once: true });
-      settleObs.observe(el);
-    });
-    window.addEventListener('beforeprint', function () { $$('.m-wait').forEach(function (el) { el.classList.remove('m-wait'); }); });
-  }
-
-  // ---------- Hero algae avoid the cursor ----------
-  var hero = document.querySelector('.hero');
-  var algae = hero ? $$('.hero-bg .alga', hero) : [];
-  if (hero && algae.length && fine && !reduce) {
-    var hx = 0, hy = 0, hraf = 0;
-    var pushAlgae = function () {
-      hraf = 0;
-      var rects = algae.map(function (a) { return a.getBoundingClientRect(); });
-      algae.forEach(function (a, i) {
-        var r = rects[i];
-        var dx = r.left + r.width / 2 - hx, dy = r.top + r.height / 2 - hy;
-        var d = Math.hypot(dx, dy) || 1, reach = 240;
-        var k = d < reach ? (1 - d / reach) * 46 : 0;
-        a.style.setProperty('--m-px', (dx / d * k).toFixed(1) + 'px');
-        a.style.setProperty('--m-py', (dy / d * k).toFixed(1) + 'px');
-      });
-    };
-    hero.addEventListener('pointermove', function (e) {
-      hx = e.clientX; hy = e.clientY;
-      if (!hraf) hraf = requestAnimationFrame(pushAlgae);
-    }, { passive: true });
-    hero.addEventListener('pointerleave', function () {
-      algae.forEach(function (a) { a.style.removeProperty('--m-px'); a.style.removeProperty('--m-py'); });
-    });
-  }
-
-  // ---------- Footer photobioreactor ----------
-  var footer = document.querySelector('.footer');
-  if (footer && !footer.querySelector('.m-pbr')) {
-    var tube = document.createElement('span');
-    tube.className = 'm-pbr';
-    tube.setAttribute('aria-hidden', 'true');
-    var html = '';
-    for (var b = 0; b < 9; b++) {
-      var s = (3 + (b * 7) % 5).toFixed(0), t = (5 + (b * 3) % 5).toFixed(1), d = (-b * 1.37).toFixed(2);
-      html += '<i style="--s:' + s + 'px;--t:' + t + 's;--d:' + d + 's"></i>';
-    }
-    tube.innerHTML = html;
-    footer.insertBefore(tube, footer.firstChild);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        tube.classList.toggle('m-off', !es[es.length - 1].isIntersecting);
-      }).observe(footer);
-    }
-  }
-
-  // ---------- Bioluminescent plankton ----------
-  if (reduce || !fine) return;
+  if (reduce || !fine || !document.querySelector('.hero')) return;
 
   var canvas = document.createElement('canvas');
   canvas.className = 'm-plankton';

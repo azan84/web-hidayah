@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="Icon.png" />
-  <link rel="apple-touch-icon" href="Icon.png" />
+  <link rel="icon" type="image/png" href="icon-256.png" />
+  <link rel="apple-touch-icon" href="icon-256.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog | Dr. Nur Hidayah Binti Zainan — Microalgae, Biofuel &amp; Green Tech</title>
   <meta name="description" content="Read articles by Dr. Nur Hidayah Binti Zainan on microalgae biotechnology, sustainable aviation fuel, biofuel research, and green technology. Insights from a UTM Senior Lecturer and researcher in bioprocess engineering." />
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="motion.css?v=2" />
 </head>
 <body>
 
@@ -54,13 +54,12 @@
     </div>
   </nav>
 
-  <div class="page-banner">
+  <header class="class-head">
     <div class="container">
-      <h1><span class="m-line"><span>Blog</span></span></h1>
-      <p class="banner-desc">Thoughts on bioprocess engineering, green technology, and the science of a sustainable future</p>
-      <div class="underline-accent"></div>
+      <h1>Blog</h1>
+      <p class="lede">Thoughts on bioprocess engineering, green technology, and the science of a sustainable future</p>
     </div>
-  </div>
+  </header>
 
   <!-- ===== BLOG LIST (auto-generated from blog-posts.js) ===== -->
   <section class="blog">
@@ -68,15 +67,22 @@
       <div class="blog-grid" id="blogGrid">
         <!-- Cards injected by JavaScript -->
       </div>
+      <noscript>
+        <ul>
+          <li><a href="blog-soft-sensors-microalgae.html">Can We Trust a \u201CSmart\u201D Sensor in an Algae Tank? What Our New Review Found</a> (December 2026)</li>
+          <li><a href="blog-microalgae-vs-astrophage.html">Microalgae vs. Astrophage: How Science Fiction Reimagines Our Green Energy Future</a> (April 2026)</li>
+          <li><a href="blog-saf-microalgae.html">The Green Skies Ahead: Sustainable Aviation Fuel (SAF) and Microalgae</a> (April 2026)</li>
+        </ul>
+      </noscript>
       <p id="blogEmpty" class="pub-count-info" style="display:none;">No blog posts yet. Check back soon!</p>
     </div>
   </section>
 
   <footer class="footer">
-    <p>&copy; 2025 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
   </footer>
 
-  <script src="blog-posts.js?v=6"></script>
+  <script src="blog-posts.js?v=7"></script>
   <script>
     (function renderBlogGrid() {
       const grid = document.getElementById('blogGrid');
@@ -87,27 +93,19 @@
         return;
       }
       grid.innerHTML = blogPosts.map(p => `
-        <article class="blog-card clay reveal">
-          <a href="${p.file}" style="text-decoration:none; color:inherit;">
-            <div class="blog-thumb"${p.heroStyle ? ' style="'+p.heroStyle+'"' : ''}><span>${p.icon}</span></div>
-          </a>
+        <article class="blog-card">
+          <a href="${p.file}" class="blog-cover" tabindex="-1" aria-hidden="true">${p.cover || ''}</a>
           <div class="blog-body">
-            <div class="blog-meta">
-              <span class="blog-tag">${p.tag}</span>
-              <span class="blog-date">${p.date} &middot; ${p.readTime}</span>
-            </div>
-            <h2>${p.title}</h2>
+            <p class="blog-meta"><span class="blog-tag">${p.tag}</span><span>${p.date}</span><span>${p.readTime}</span></p>
+            <h2><a href="${p.file}">${p.title}</a></h2>
             <p class="blog-excerpt">${p.excerpt}</p>
-            <a href="${p.file}" class="blog-read-more">
-              Read full article <span class="arrow">&rarr;</span>
-            </a>
           </div>
         </article>
       `).join('');
     })();
   </script>
-  <script src="script.js?v=6"></script>
-  <script src="motion.js?v=1" defer></script>
-  <script src="ask-hidayah.js?v=1" defer></script>
+  <script src="script.js?v=7"></script>
+  <script src="motion.js?v=2" defer></script>
+  <script src="ask-hidayah.js?v=2" defer></script>
 </body>
 </html>

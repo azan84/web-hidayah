@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="Icon.png" />
-  <link rel="apple-touch-icon" href="Icon.png" />
+  <link rel="icon" type="image/png" href="icon-256.png" />
+  <link rel="apple-touch-icon" href="icon-256.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cell Disruption Quiz (SETK 4643) | Dr. Nur Hidayah Zainan</title>
   <meta name="description" content="Kahoot-style quiz on Lecture 4 (Cell Disruption) of Downstream Bioprocessing SETK 4643. Play fast, answer correctly, and compete for the top spot on the shared leaderboard." />
@@ -11,53 +11,50 @@
   <meta name="author" content="Dr. Nur Hidayah Binti Zainan" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hidayah.biomechemical.com/quiz-downstream-cell-disruption.html" />
+  <script>(function(){try{var t=localStorage.getItem('hidayah-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
-  <link rel="stylesheet" href="quiz-styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="quiz-styles.css?v=3" />
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="quiz-config.js?v=1"></script>
-  <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body class="quiz-body">
 
   <div class="quiz-wrap">
     <div class="quiz-topbar">
-      <a href="classes.html#downstream" class="back-link">&larr; Back to Course</a>
-      <div class="quiz-logo">CELL DISRUPTION <span style="opacity:.7;">QUIZ</span></div>
+      <a href="classes.html#downstream" class="back-link">Back to Classes</a>
+      <div class="quiz-logo">Dr. Nur Hidayah Zainan</div>
     </div>
 
     <!-- START -->
     <div class="screen" id="startScreen">
-      <div style="text-align:center;">
-        <span class="start-badge">SETK 4643 &middot; Lecture 4: Cell Disruption</span>
-        <span id="backendBadge" class="start-badge" style="margin-left:6px;background:linear-gradient(135deg,#6b7280,#9ca3af);">&#128190; Local &middot; this device only</span>
-      </div>
+      <p class="start-badges"><span class="start-badge">SETK 4643 &middot; Lecture 4: Cell Disruption</span> <span id="backendBadge" class="start-badge is-local">Scores saved on this device</span></p>
       <h1>Cell Disruption Quiz</h1>
-      <p class="sub">Bead mill, French press, lysozyme, osmotic shock &mdash; test your speed and knowledge!</p>
+      <p class="sub">Bead mill, French press, lysozyme, osmotic shock.</p>
 
       <div class="start-meta">
         <div class="meta-pill"><div class="n" id="qCount">12</div><div class="l">Questions</div></div>
-        <div class="meta-pill"><div class="n">20s</div><div class="l">Per Question</div></div>
-        <div class="meta-pill"><div class="n">1000</div><div class="l">Max Points</div></div>
+        <div class="meta-pill"><div class="n">20s</div><div class="l">Per question</div></div>
+        <div class="meta-pill"><div class="n">1000</div><div class="l">Max points</div></div>
       </div>
 
-      <label for="playerName" style="display:block;text-align:center;color:#46178f;font-weight:700;margin-bottom:10px;font-size:15px;">Enter your nickname to begin</label>
+      <label for="playerName" class="name-label">Enter your nickname to begin</label>
       <input type="text" id="playerName" class="name-input" placeholder="Your nickname" maxlength="20" autocomplete="off" />
-      <button id="startBtn" class="start-btn" disabled>START QUIZ &rarr;</button>
-      <button id="viewLbBtn" type="button" style="display:block;width:100%;margin-top:10px;padding:14px;font-size:15px;font-weight:700;background:#ede9fe;color:#46178f;border:none;border-radius:14px;cursor:pointer;font-family:inherit;">&#127942; View Leaderboard</button>
+      <button id="startBtn" class="start-btn" disabled>Start quiz</button>
+      <button id="viewLbBtn" type="button" class="btn-secondary">View leaderboard</button>
 
       <div class="how-to">
-        <h3>&#127919; How scoring works (just like Kahoot!)</h3>
+        <h2>How scoring works</h2>
         <ul>
           <li><strong>Correct answer</strong> = up to <strong>1000 points</strong> per question</li>
           <li><strong>The faster you answer, the more points you earn</strong></li>
           <li>Wrong answer or timeout = 0 points</li>
-          <li>Top scores appear on the shared class leaderboard</li>
+          <li id="lbRule">Top scores are saved on this device</li>
         </ul>
       </div>
     </div>
@@ -73,7 +70,7 @@
           </svg>
           <div class="t" id="timerT">20</div>
         </div>
-        <div class="q-score" id="qScore">&#11088; 0 pts</div>
+        <div class="q-score" id="qScore">0 points</div>
       </div>
 
       <div class="question-box">
@@ -86,17 +83,16 @@
 
     <!-- LEADERBOARD ONLY -->
     <div class="screen hidden" id="lbScreen">
-      <div style="text-align:center;"><div style="font-size:70px;line-height:1;margin-bottom:6px;">&#127942;</div></div>
-      <h1>Leaderboard</h1>
+      <h2>Leaderboard</h2>
       <p class="sub" id="lbSub">Top 10 scores saved on this device</p>
       <div class="leaderboard" style="margin-bottom:20px;">
         <div id="lbScreenList"></div>
       </div>
       <div class="end-buttons">
-        <button class="btn-primary" id="lbBackBtn">&larr; Back</button>
-        <button class="btn-danger" id="lbResetBtn">Reset Leaderboard</button>
+        <button class="btn-primary" id="lbBackBtn">Back</button>
+        <button class="btn-danger" id="lbResetBtn">Reset leaderboard</button>
       </div>
-      <p id="lbNote" style="text-align:center;color:#6b6f73;font-size:12px;margin-top:18px;line-height:1.5;"></p>
+      <p id="lbNote" class="lb-note"></p>
     </div>
 
     <!-- FEEDBACK -->
@@ -111,29 +107,29 @@
     <!-- END -->
     <div class="screen hidden" id="endScreen">
       <div class="final-trophy"><div class="emoji" id="finalEmoji">&#127942;</div></div>
-      <h1 id="finalTitle">Quiz Complete!</h1>
+      <h2 id="finalTitle">Quiz complete</h2>
       <p class="sub" id="finalSub">Well done, <span id="finalName">player</span>!</p>
 
       <div class="final-score">
         <div class="big" id="finalScore">0</div>
-        <div class="label">Total Points</div>
+        <div class="label">Total points</div>
       </div>
 
       <div class="final-stats">
         <div class="stat-tile"><div class="v" id="statCorrect">0 / 12</div><div class="k">Correct</div></div>
         <div class="stat-tile"><div class="v" id="statAccuracy">0%</div><div class="k">Accuracy</div></div>
-        <div class="stat-tile"><div class="v" id="statAvg">0.0s</div><div class="k">Avg Time</div></div>
+        <div class="stat-tile"><div class="v" id="statAvg">0.0s</div><div class="k">Average time</div></div>
       </div>
 
       <div class="leaderboard">
-        <h3>&#127942; Top 10 Leaderboard</h3>
+        <h3>Top 10</h3>
         <div id="leaderboardList"></div>
       </div>
 
       <div class="end-buttons">
-        <button class="btn-primary" onclick="window.location.reload()">Play Again</button>
-        <a class="btn-secondary" href="classes.html#downstream">Back to Course</a>
-        <button class="btn-danger" id="resetLbBtn">Reset Leaderboard</button>
+        <button class="btn-primary" onclick="window.location.reload()">Play again</button>
+        <a class="btn-secondary" href="classes.html#downstream">Back to Classes</a>
+        <button class="btn-danger" id="resetLbBtn">Reset leaderboard</button>
       </div>
     </div>
   </div>
@@ -394,7 +390,6 @@
     ]
   };
   </script>
-  <script src="quiz-engine.js?v=2"></script>
-  <script src="motion.js?v=1" defer></script>
+  <script src="quiz-engine.js?v=3"></script>
 </body>
 </html>

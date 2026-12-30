@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="Icon.png" />
-  <link rel="apple-touch-icon" href="Icon.png" />
+  <link rel="icon" type="image/png" href="icon-256.png" />
+  <link rel="apple-touch-icon" href="icon-256.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications &amp; Grants | Dr. Nur Hidayah Binti Zainan, UTM Researcher</title>
   <meta name="description" content="Browse 22 peer-reviewed publications and 7 funded research grants by Dr. Nur Hidayah Binti Zainan, UTM. Research in microalgae biofuel, catalytic pyrolysis, subcritical water extraction, and green bioprocessing. 433 citations, h-index 7." />
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="motion.css?v=2" />
 </head>
 <body>
 
@@ -55,106 +55,114 @@
   </nav>
 
   <!-- ===== BANNER ===== -->
-  <div class="page-banner">
+  <header class="class-head">
     <div class="container">
-      <h1><span class="m-line"><span>Academics</span></span></h1>
-      <p class="banner-desc">Publications, research grants, and scholarly contributions</p>
-      <div class="underline-accent"></div>
+      <h1>Academics</h1>
+      <p class="lede">Publications, research grants, and scholarly contributions</p>
+      <ul class="course-jump">
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#grants">Research grants</a></li>
+      </ul>
     </div>
-  </div>
+  </header>
 
   <!-- ===== PUBLICATIONS ===== -->
   <section class="publications" id="publications">
     <div class="container">
-      <div class="section-header reveal">
-        <p class="section-subtitle">Academic Output</p>
-        <h2 class="section-title">Publications</h2>
-        <div class="underline-accent"></div>
-      </div>
-      <div class="pub-controls reveal">
-        <input type="text" class="pub-search" id="pubSearch" placeholder="Search by title, journal, or keyword..." />
-        <div class="pub-filter-group" id="pubFilters">
-          <button class="pub-filter-btn active" data-year="all">All</button>
-          <button class="pub-filter-btn" data-year="2026">2026</button>
-          <button class="pub-filter-btn" data-year="2025">2025</button>
-          <button class="pub-filter-btn" data-year="2024">2024</button>
-          <button class="pub-filter-btn" data-year="2023">2023</button>
-          <button class="pub-filter-btn" data-year="2022">2022</button>
-          <button class="pub-filter-btn" data-year="2020">2020</button>
-          <button class="pub-filter-btn" data-year="2018">2018</button>
-          <button class="pub-filter-btn" data-year="older">Older</button>
+      <h2 class="section-title">Publications</h2>
+      <div class="pub-controls">
+        <input type="search" class="pub-search" id="pubSearch" placeholder="Search by title, journal, or keyword" aria-label="Search publications" />
+        <label>Year <select class="pub-year-select" id="pubYear"><option value="all">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2020">2020</option><option value="2018">2018</option><option value="older">Before 2018</option></select></label>
+        <div class="pub-sort" id="pubSort" role="group" aria-label="Order">
+          <button type="button" data-sort="newest" aria-pressed="true">Newest</button>
+          <button type="button" data-sort="cited" aria-pressed="false">Most cited</button>
         </div>
       </div>
-      <div class="pub-list reveal" id="pubList"></div>
-      <p class="pub-count-info" id="pubCount"></p>
+      <div class="pub-list" id="pubList"></div>
+      <div class="pub-foot">
+        <button type="button" class="btn" id="pubMore" hidden></button>
+        <p class="pub-count-info" id="pubCount" aria-live="polite"></p>
+      </div>
+      <noscript><!-- same list as the script below, for readers without JavaScript: add new papers to both -->
+        <style>.pub-controls,.pub-foot{display:none}</style>
+        <div class="pub-item"><span class="pub-year">2026</span><h3 class="pub-title">Soft sensors for microalgal cultivation: From sensing and machine learning to validation, sensor placement, and practical use</h3><div class="pub-meta"><span class="pub-journal">Algal Research 101 (2027), 105112</span></div></div>
+        <div class="pub-item"><span class="pub-year">2026</span><h3 class="pub-title">Optimization and Kinetic Studies of Enzymatic Saccharification of Double-Stage Ozonolysis Pretreated Oil Palm Empty Fruit Bunch for Enhanced Sugar Production</h3><div class="pub-meta"><span class="pub-journal">Bulletin of Chemical Reaction Engineering &amp; Catalysis 21(3), 717–736</span></div></div>
+        <div class="pub-item"><span class="pub-year">2026</span><h3 class="pub-title">Subcritical Water Extraction of Protein from Trichanthera Gigantea: Optimization using Response Surface Methodology</h3><div class="pub-meta"><span class="pub-journal">Materials Research Proceedings 59, 145–153</span></div></div>
+        <div class="pub-item"><span class="pub-year">2025</span><h3 class="pub-title">Optimization of Temperature, Cellulase Concentration and pH value of Enzymatic Saccharification for Producing Sugar from Ozone Pre-treated Oil Palm EFB</h3><div class="pub-meta"><span class="pub-journal">Journal of Bioprocessing and Biomass Technology 4(1), 33–37</span></div></div>
+        <div class="pub-item"><span class="pub-year">2025</span><h3 class="pub-title">Parametric optimization on acid hydrolysis of ozone pre-treated oil palm EFB</h3><div class="pub-meta"><span class="pub-journal">AIP Conference Proceedings 3225(1), 020006</span></div></div>
+        <div class="pub-item"><span class="pub-year">2025</span><h3 class="pub-title">Optimization of Fucoidan Extraction from Brown Algae Using Microwave Assisted-Deep Eutectic Solvent for Health and Nutrition</h3><div class="pub-meta"><span class="pub-journal">Emerging Science and Technology for Human Well-Being, IFMBE Proceedings, 437–451</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Trends in bio-based cosmetic ingredients</h3><div class="pub-meta"><span class="pub-journal">Biomass-based Cosmetics: Research Trends and Future Outlook, 27–47</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Anti-diabetic benefits from Morus alba fruits</h3><div class="pub-meta"><span class="pub-journal">Journal of Human Centered Technology 3(2), 61–72</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Carbohydrate Extraction from Brown Algae using UAE</h3><div class="pub-meta"><span class="pub-journal">Journal of Bioprocessing and Biomass Technology 3(2), 129–133</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Antimicrobial properties of deep-sea water and its potential as thickener in the cosmeceutical industry</h3><div class="pub-meta"><span class="pub-journal">AIP Conference Proceedings 3041(1), 030004</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Optimization of UAE Condition for Total Phenolic Compounds from Citrus Hystrix Peel</h3><div class="pub-meta"><span class="pub-journal">Journal of Bioprocessing and Biomass Technology 3(1), 1–5</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Optimisation of flour composition ratio, baking temperature and time on papaya biscuit production and evaluation of biscuit stability during storage</h3><div class="pub-meta"><span class="pub-journal">Journal of Bioprocessing and Biomass Technology 3(2), 113–121</span></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><h3 class="pub-title">Biodegradation of Industrial Pollutants Using Fungi</h3><div class="pub-meta"><span class="pub-journal">Book Chapter in Bioprospecting of Multi-tasking Fungi</span></div></div>
+        <div class="pub-item"><span class="pub-year">2023</span><h3 class="pub-title">Improving collagen processing towards a greener approach: current progress</h3><div class="pub-meta"><span class="pub-journal">Journal of Chemical Technology &amp; Biotechnology 98(5), 1063–1082</span></div></div>
+        <div class="pub-item"><span class="pub-year">2023</span><h3 class="pub-title">Energy-efficient network architecture for smart city development</h3><div class="pub-meta"><span class="pub-journal">Przegląd Elektrotechniczny 99</span></div></div>
+        <div class="pub-item"><span class="pub-year">2022</span><h3 class="pub-title">Kinetic and thermodynamic characterization of amino acids generation via subcritical water reaction of microalgae Nannochloropsis sp. biomass</h3><div class="pub-meta"><span class="pub-journal">Biomass Conversion and Biorefinery 12(6), 2001–2014</span></div></div>
+        <div class="pub-item"><span class="pub-year">2022</span><h3 class="pub-title">Profile of Amino Acids Production from Microalgae Nannochloropsis sp. Biomass using Subcritical Water Technology</h3><div class="pub-meta"><span class="pub-journal">ASEAN Journal of Chemical Engineering 22(1), 178</span></div></div>
+        <div class="pub-item"><span class="pub-year">2022</span><h3 class="pub-title">Breaking Boundaries Transcending Trajectories</h3><div class="pub-meta"><span class="pub-journal">Original Book (Editor)</span></div></div>
+        <div class="pub-item"><span class="pub-year">2020</span><h3 class="pub-title">Biochemical analysis and potential applications of aqueous and solid products generated from subcritical water extraction of microalgae Chlorella pyrenoidosa biomass</h3><div class="pub-meta"><span class="pub-journal">Journal of Applied Phycology 32(1), 111–126</span></div></div>
+        <div class="pub-item"><span class="pub-year">2018</span><h3 class="pub-title">Quality of bio-oil from catalytic pyrolysis of microalgae Chlorella vulgaris</h3><div class="pub-meta"><span class="pub-journal">Fuel 223, 12–19</span></div></div>
+        <div class="pub-item"><span class="pub-year">2018</span><h3 class="pub-title">Preliminary study on lipid extraction from Nannochloropsis salina using supercritical carbon dioxide</h3><div class="pub-meta"><span class="pub-journal">Malaysian Journal of Fundamental and Applied Sciences 14, 374–377</span></div></div>
+        <div class="pub-item"><span class="pub-year">2017</span><h3 class="pub-title">A photobioreactor design for large-scale microalgae cultivation</h3><div class="pub-meta"><span class="pub-journal">Curtin University</span></div></div>
+        <div class="pub-item"><span class="pub-year">2015</span><h3 class="pub-title">Catalytic pyrolysis of microalgae Tetraselmis suecica and characterization study using in situ Synchrotron-based Infrared Microscopy</h3><div class="pub-meta"><span class="pub-journal">Fuel 161, 345–354</span></div></div>
+        <div class="pub-item"><span class="pub-year">2012</span><h3 class="pub-title">Cellulosic Bioethanol Production from Empty Fruit Bunches by Locally Produced Cellulase</h3><div class="pub-meta"><span class="pub-journal">IIUM Thesis</span></div></div>
+        <div class="pub-item"><span class="pub-year">2011</span><h3 class="pub-title">Production of sugar by hydrolysis of empty fruit bunches using POME-based cellulases: Optimization study</h3><div class="pub-meta"><span class="pub-journal">African Journal of Biotechnology 10(81), 18722–18727</span></div></div>
+      </noscript>
     </div>
   </section>
 
   <!-- ===== GRANTS ===== -->
-  <section class="grants" id="grants">
+  <section class="grants ruled" id="grants">
     <div class="container">
-      <div class="section-header reveal">
-        <p class="section-subtitle">Research Funding</p>
-        <h2 class="section-title">Research Grants</h2>
-        <div class="underline-accent"></div>
-      </div>
-      <div class="grants-grid reveal">
-        <div class="grant-card clay">
-          <div class="grant-tags">
-            <span class="grant-tag utmr">UTM RUG</span>
-            <span class="grant-tag utmr">Dana Penyelidik Berpotensi</span>
-          </div>
+      <h2 class="section-title">Research grants</h2>
+      <div class="grants-list">
+        <article class="grant-item">
+          <span class="grant-year">2024</span>
           <h3>Comparative Study Between ANN, Ridge Regression and Random Forest in Forecasting CO&#8322; Fixation Rate by Algae</h3>
-          <p class="grant-year">2024</p>
-        </div>
-        <div class="grant-card clay">
-          <div class="grant-tags">
-            <span class="grant-tag govt">Government Agency</span>
-            <span class="grant-tag govt">Jabatan Tanah Sarawak</span>
-          </div>
+          <p class="grant-by">UTM RUG, Dana Penyelidik Berpotensi</p>
+        </article>
+        <article class="grant-item">
+          <span class="grant-year">2024</span>
           <h3>SWK 1.1: Recovery of Interest Compound from Sterilization Condensate using Synergist Lipids Based Extractive and Supercritical Fluid Extraction</h3>
-          <p class="grant-year">2024</p>
-        </div>
-        <div class="grant-card clay">
-          <div class="grant-tags"><span class="grant-tag frgs">MOHE FRGS</span></div>
+          <p class="grant-by">Government Agency, Jabatan Tanah Sarawak</p>
+        </article>
+        <article class="grant-item">
+          <span class="grant-year">2023</span>
           <h3>Kinetic and Thermodynamics Studies of Protein Extraction from Trichanthera Gigantea using Subcritical Water Technology for Chicken Feed Formulation</h3>
-          <p class="grant-year">2023</p>
-        </div>
-        <div class="grant-card clay">
-          <div class="grant-tags"><span class="grant-tag frgs">MOHE FRGS</span></div>
+          <p class="grant-by">MOHE FRGS</p>
+        </article>
+        <article class="grant-item">
+          <span class="grant-year">2023</span>
           <h3>Kinetics of Collagen Hydrolysis of Barramundi Skin using Subcritical Water and Structural-Biofunctional Properties</h3>
-          <p class="grant-year">2023</p>
-        </div>
-        <div class="grant-card clay">
-          <div class="grant-tags">
-            <span class="grant-tag utmr">UTM RUG</span>
-            <span class="grant-tag utmr">Encouragement Research</span>
-          </div>
+          <p class="grant-by">MOHE FRGS</p>
+        </article>
+        <article class="grant-item">
+          <span class="grant-year">2022</span>
           <h3>Fucoidan Extraction from Brown Algae using Microwave Assisted-Deep Eutectic Solvent</h3>
-          <p class="grant-year">2022</p>
-        </div>
-        <div class="grant-card clay">
-          <div class="grant-tags"><span class="grant-tag frgs">MOHE FRGS</span></div>
+          <p class="grant-by">UTM RUG, Encouragement Research</p>
+        </article>
+        <article class="grant-item">
+          <span class="grant-year">2022</span>
           <h3>Reaction-Degradation Mechanisms in Ozonolysis-Enzymatic Saccharification Treatment of EFB for Enhanced Bioethanol Production</h3>
-          <p class="grant-year">2022</p>
-        </div>
-        <div class="grant-card clay">
-          <div class="grant-tags">
-            <span class="grant-tag utmr">UTM RUG</span>
-            <span class="grant-tag utmr">Fundamental Research</span>
-          </div>
+          <p class="grant-by">MOHE FRGS</p>
+        </article>
+        <article class="grant-item">
+          <span class="grant-year">2022</span>
           <h3>Enzymatic Hydrolysis of Collagen from Barramundi Skin Aided with Ultrasound-Assisted Pre-Treatment</h3>
-          <p class="grant-year">2022</p>
-        </div>
+          <p class="grant-by">UTM RUG, Fundamental Research</p>
+        </article>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <p>&copy; 2025 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
+    <p>&copy; 2026 Dr. Nur Hidayah Binti Zainan. All rights reserved.</p>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
   <script>
     // ── Publication Data ──
     const publications = [
@@ -187,38 +195,46 @@
 
     const pubList = document.getElementById('pubList');
     const pubCount = document.getElementById('pubCount');
-    function renderPubs(filter, query) {
-      filter = filter || 'all';
-      query = (query || '').toLowerCase();
-      pubList.innerHTML = '';
-      let count = 0;
-      publications.forEach(pub => {
-        const yearMatch = filter === 'all' || (filter === 'older' && pub.year < 2018) || String(pub.year) === filter;
-        const textMatch = !query || pub.title.toLowerCase().includes(query) || pub.journal.toLowerCase().includes(query) || String(pub.year).includes(query) || (pub.doi || '').toLowerCase().includes(query);
-        if (!yearMatch || !textMatch) return;
-        count++;
-        const el = document.createElement('div');
-        el.className = 'pub-item';
-        el.innerHTML = '<p class="pub-title">' + (pub.doi ? '<a href="https://doi.org/' + pub.doi + '" target="_blank" rel="noopener">' + pub.title + '</a>' : pub.title) + '</p><div class="pub-meta"><span class="pub-year">' + pub.year + '</span><span class="pub-journal">' + pub.journal + '</span>' + (pub.doi ? '<span class="pub-doi"><a href="https://doi.org/' + pub.doi + '" target="_blank" rel="noopener">doi:' + pub.doi + '</a></span>' : '') + (pub.citations > 0 ? '<span class="pub-citations"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>' + pub.citations + ' citations</span>' : '') + '</div>';
-        pubList.appendChild(el);
-      });
-      pubCount.textContent = 'Showing ' + count + ' of ' + publications.length + ' publications';
+    const pubMore = document.getElementById('pubMore');
+    const FIRST = 8;
+    const view = { year: 'all', query: '', sort: 'newest', all: false };
+
+    function renderPubs() {
+      const q = view.query.trim().toLowerCase();
+      const hits = publications.filter(p =>
+        (view.year === 'all' || (view.year === 'older' && p.year < 2018) || String(p.year) === view.year) &&
+        (!q || [p.title, p.journal, p.year, p.doi || ''].join(' ').toLowerCase().includes(q)));
+      hits.sort((a, b) => view.sort === 'cited' ? b.citations - a.citations || b.year - a.year : b.year - a.year);
+      // The first eight, unless the reader asked for all or is already narrowing the list
+      const narrowed = q || view.year !== 'all';
+      const shown = view.all || narrowed ? hits : hits.slice(0, FIRST);
+      pubList.innerHTML = shown.map(p => {
+        const link = t => '<a href="https://doi.org/' + p.doi + '" target="_blank" rel="noopener">' + t + '</a>';
+        return '<article class="pub-item"><span class="pub-year">' + p.year + '</span>' +
+          '<h3 class="pub-title">' + (p.doi ? link(p.title) : p.title) + '</h3>' +
+          '<div class="pub-meta"><span class="pub-journal">' + p.journal + '</span>' + (p.doi ? '<span class="pub-doi">' + link('doi:' + p.doi) + '</span>' : '') + '</div>' +
+          (p.citations > 0 ? '<span class="pub-citations">' + p.citations + (p.citations === 1 ? ' citation' : ' citations') + '</span>' : '') + '</article>';
+      }).join('');
+      pubCount.textContent = hits.length ? 'Showing ' + shown.length + ' of ' + (narrowed ? hits.length + ' matching' : publications.length) + ' publications' : 'No publications match. Try another word or year.';
+      pubMore.hidden = narrowed || hits.length <= FIRST;
+      pubMore.textContent = view.all ? 'Show fewer' : 'Show all ' + hits.length;
     }
     renderPubs();
 
-    let currentFilter = 'all';
-    document.getElementById('pubFilters').addEventListener('click', function(e) {
-      if (!e.target.classList.contains('pub-filter-btn')) return;
-      document.querySelectorAll('.pub-filter-btn').forEach(function(b) { b.classList.remove('active'); });
-      e.target.classList.add('active');
-      currentFilter = e.target.dataset.year;
-      renderPubs(currentFilter, document.getElementById('pubSearch').value);
+    document.getElementById('pubYear').addEventListener('change', e => { view.year = e.target.value; renderPubs(); });
+    document.getElementById('pubSearch').addEventListener('input', e => { view.query = e.target.value; renderPubs(); });
+    document.getElementById('pubSort').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      view.sort = b.dataset.sort;
+      e.currentTarget.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      renderPubs();
     });
-    document.getElementById('pubSearch').addEventListener('input', function(e) {
-      renderPubs(currentFilter, e.target.value);
+    pubMore.addEventListener('click', () => {
+      view.all = !view.all; renderPubs();
+      if (!view.all) document.getElementById('publications').scrollIntoView();
     });
   </script>
-  <script src="motion.js?v=1" defer></script>
-  <script src="ask-hidayah.js?v=1" defer></script>
+  <script src="motion.js?v=2" defer></script>
+  <script src="ask-hidayah.js?v=2" defer></script>
 </body>
 </html>

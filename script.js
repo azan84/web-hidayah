@@ -66,21 +66,6 @@
     const pct = Math.max(0, Math.min(100, (scrolled / max) * 100));
     if (navbar) navbar.classList.toggle('scrolled', scrolled > 32);
     if (scrollBar) scrollBar.style.width = pct + '%';
-    updateParallax(scrolled);
-  }
-
-  // ── Parallax (subtle, 2–8%) ─────────────────────────────────────────
-  const parallaxTargets = Array.from(document.querySelectorAll('[data-parallax]'));
-  function updateParallax(scrollTop) {
-    if (prefersReducedMotion || !parallaxTargets.length) return;
-    parallaxTargets.forEach((el) => {
-      const rate = parseFloat(el.dataset.parallax) || 0.05;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const midOffset = (rect.top + rect.height / 2) - vh / 2;
-      const translate = -midOffset * rate;
-      el.style.setProperty('--parallax-y', translate.toFixed(1) + 'px');
-    });
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -91,11 +76,13 @@
   const navLinks = document.getElementById('navLinks');
   const navOverlay = document.querySelector('.nav-overlay');
   function closeNav() {
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
     if (navLinks) navLinks.classList.remove('open');
     if (navOverlay) navOverlay.classList.remove('visible');
     document.body.style.overflow = '';
   }
   function openNav() {
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'true');
     if (navLinks) navLinks.classList.add('open');
     if (navOverlay) navOverlay.classList.add('visible');
     document.body.style.overflow = 'hidden';
@@ -107,6 +94,9 @@
     navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
   }
   if (navOverlay) navOverlay.addEventListener('click', closeNav);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) { closeNav(); navToggle.focus(); }
+  });
 
   // ── Active-link highlight + sliding indicator ───────────────────────
   (function highlightAndIndicate() {
@@ -125,6 +115,7 @@
       'sim-second-law.html': 'Classes',
       'sim-beam.html': 'Classes',
       'blog.html': 'Blog',
+      'blog-soft-sensors-microalgae.html': 'Blog',
       'blog-saf-microalgae.html': 'Blog',
       'blog-microalgae-vs-astrophage.html': 'Blog',
       'personal.html': 'Personal',
@@ -150,6 +141,7 @@
       indicator.style.transform = 'translateX(' + x + 'px)';
     }
     if (active) requestAnimationFrame(() => moveIndicator(active));
+    if (active && document.fonts) document.fonts.ready.then(() => moveIndicator(active)); // widths change when Inter arrives
     anchors.forEach((a) => {
       a.addEventListener('mouseenter', () => moveIndicator(a));
       a.addEventListener('focus', () => moveIndicator(a));
@@ -164,112 +156,14 @@
     btn.addEventListener('click', toggleTheme);
   });
 
-  // ── Scroll reveal (with staggered children) ─────────────────────────
-  const revealEls = document.querySelectorAll('.reveal, .reveal-child');
-  if (revealEls.length) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        el.classList.add('visible');
-        if (el.classList.contains('reveal-child')) {
-          Array.from(el.children).forEach((child, i) => {
-            child.style.setProperty('--i-delay', (i * 90) + 'ms');
-          });
-        }
-        io.unobserve(el);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach((el) => io.observe(el));
-  }
-
-  // ── Animated stat counters ──────────────────────────────────────────
-  function animateNumber(el, from, to, duration) {
-    if (prefersReducedMotion) { el.textContent = String(to); return; }
-    const start = performance.now();
-    const isInt = Number.isInteger(to);
-    function frame(now) {
-      const t = Math.min(1, (now - start) / duration);
-      // easeOutQuart
-      const eased = 1 - Math.pow(1 - t, 4);
-      const v = from + (to - from) * eased;
-      el.textContent = isInt ? Math.round(v).toLocaleString() : v.toFixed(1);
-      if (t < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-  const statCards = document.querySelectorAll('.stat-card');
-  if (statCards.length) {
-    const statIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const card = entry.target;
-        const numEl = card.querySelector('.stat-number');
-        const fill = card.querySelector('.stat-arc-fill');
-        if (numEl && !numEl.dataset.counted) {
-          const target = parseFloat(numEl.dataset.target || numEl.textContent);
-          if (!isNaN(target)) {
-            numEl.dataset.counted = '1';
-            animateNumber(numEl, 0, target, 1400);
-          }
-        }
-        if (fill) {
-          const pct = fill.dataset.pct || '75';
-          setTimeout(() => { fill.style.width = pct + '%'; }, 80);
-        }
-        statIO.unobserve(card);
-      });
-    }, { threshold: 0.35 });
-    statCards.forEach((c) => statIO.observe(c));
-  }
-
-  // ── Contact form handler (preserved) ────────────────────────────────
+  // ── Contact form: opens a draft in the visitor's own email app ──────
   window.handleContactSubmit = function (e) {
     e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    if (!btn) return;
-    btn.textContent = 'Message Sent!';
-    btn.style.background = 'linear-gradient(145deg, var(--amber-500), #c49a45)';
-    setTimeout(() => {
-      btn.textContent = 'Send Message';
-      btn.style.background = '';
-      e.target.reset();
-    }, 2500);
+    const f = e.target.elements;
+    const body = f.message.value.trim() + '\n\n' + f.name.value.trim();
+    window.location.href = 'mailto:nurhidayah.zainan@utm.my?subject=' + encodeURIComponent(f.subject.value.trim()) + '&body=' + encodeURIComponent(body);
+    document.getElementById('formNote').textContent = 'Your draft should now be open in your email app. If nothing opened, write to nurhidayah.zainan@utm.my.';
   };
-
-  // ── Course resource toggle (preserved) ──────────────────────────────
-  window.toggleResources = function (btn) {
-    const list = btn.previousElementSibling;
-    if (!list) return;
-    const collapsed = list.classList.toggle('collapsed');
-    btn.textContent = collapsed ? 'Show all resources' : 'Show fewer';
-  };
-
-  // ── Hero microalgae background (bubbles + drifting silhouettes) ─────
-  (function mountHeroBackground() {
-    const host = document.querySelector('.hero-bg[data-mount]');
-    if (!host) return;
-    if (prefersReducedMotion) return; // static fallback via CSS gradient only
-
-    // Generate bubble stream
-    const bubbleCount = 14;
-    for (let i = 0; i < bubbleCount; i++) {
-      const b = document.createElement('span');
-      b.className = 'bubble';
-      const size = 6 + Math.random() * 14;
-      b.style.width = size + 'px';
-      b.style.height = size + 'px';
-      b.style.left = (Math.random() * 100) + '%';
-      b.style.animationDuration = (10 + Math.random() * 14) + 's';
-      b.style.animationDelay = (-Math.random() * 18) + 's';
-      host.appendChild(b);
-    }
-    // Randomize alga placements & timings (DOM already rendered in HTML)
-    host.querySelectorAll('.alga').forEach((a, i) => {
-      a.style.animationDuration = (18 + Math.random() * 14) + 's';
-      a.style.animationDelay = (-Math.random() * 20) + 's';
-    });
-  })();
 
   // Initial paint
   onScroll();
