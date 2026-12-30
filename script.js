@@ -165,6 +165,32 @@
     document.getElementById('formNote').textContent = 'Your draft should now be open in your email app. If nothing opened, write to nurhidayah.zainan@utm.my.';
   };
 
+  // ── Hero microalgae background (bubbles + drifting silhouettes) ─────
+  (function mountHeroBackground() {
+    const host = document.querySelector('.hero-bg[data-mount]');
+    if (!host) return;
+    if (prefersReducedMotion) return; // static fallback via CSS gradient only
+
+    // Generate bubble stream
+    const bubbleCount = 14;
+    for (let i = 0; i < bubbleCount; i++) {
+      const b = document.createElement('span');
+      b.className = 'bubble';
+      const size = 6 + Math.random() * 14;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.animationDuration = (10 + Math.random() * 14) + 's';
+      b.style.animationDelay = (-Math.random() * 18) + 's';
+      host.appendChild(b);
+    }
+    // Randomize alga placements & timings (DOM already rendered in HTML)
+    host.querySelectorAll('.alga').forEach((a, i) => {
+      a.style.animationDuration = (18 + Math.random() * 14) + 's';
+      a.style.animationDelay = (-Math.random() * 20) + 's';
+    });
+  })();
+
   // Initial paint
   onScroll();
 })();

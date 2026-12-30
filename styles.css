@@ -297,6 +297,12 @@ section { padding: 4.25rem 1.5rem; }
 
 /* Page head, shared by every inner page */
 .class-head { padding: calc(var(--nav-h) + 44px) 1.5rem 1.75rem; }
+.class-head.tinted {
+  background:
+    radial-gradient(ellipse at 20% 50%, color-mix(in srgb, var(--color-primary) 12%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--color-accent) 10%, transparent) 0%, transparent 55%),
+    var(--color-bg);
+}
 .class-head h1 { font-size: clamp(2rem, 5vw, 3.05rem); line-height: 1.12; text-wrap: balance; }
 .class-head .lede { max-width: 62ch; margin-top: .75rem; font-size: 1.08rem; color: var(--color-text-muted); }
 .class-head + section { padding-top: 1.5rem; }
@@ -312,7 +318,67 @@ section { padding: 4.25rem 1.5rem; }
 .hero {
   position: relative; overflow: hidden;
   padding-top: calc(var(--nav-h) + 72px); padding-bottom: 4.5rem;
-  background: linear-gradient(100deg, var(--color-bg) 38%, color-mix(in srgb, var(--s1) 13%, var(--color-bg)));
+  background:
+    radial-gradient(ellipse at 15% 20%, color-mix(in srgb, var(--teal-400) 18%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, color-mix(in srgb, var(--algae-400) 14%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--cyan-400) 9%, transparent) 0%, transparent 60%),
+    var(--color-bg);
+}
+/* Living culture behind the hero: glow, drifting algae, rising bubbles */
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-bg svg.hero-mesh {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0.9;
+}
+.hero-bg .bubble {
+  position: absolute;
+  bottom: -40px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), rgba(34,211,238,0.45) 60%, rgba(34,211,238,0) 75%);
+  border: 1px solid rgba(34,211,238,0.35);
+  animation: bubble-rise linear infinite;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+@keyframes bubble-rise {
+  0%   { transform: translate3d(0,0,0) scale(0.7); opacity: 0; }
+  10%  { opacity: 0.85; }
+  50%  { transform: translate3d(10px,-45vh,0) scale(1); }
+  90%  { opacity: 0.5; }
+  100% { transform: translate3d(-8px,-105vh,0) scale(0.9); opacity: 0; }
+}
+.hero-bg .alga {
+  position: absolute;
+  animation: drift linear infinite alternate;
+  will-change: transform, opacity;
+  opacity: 0.55;
+  color: var(--teal-500);
+  filter: drop-shadow(0 0 8px rgba(47,153,137,0.2));
+}
+[data-theme="dark"] .hero-bg .alga {
+  color: var(--algae-300);
+  opacity: 0.4;
+  filter: drop-shadow(0 0 10px rgba(143,215,127,0.35));
+}
+.hero-bg .alga svg { width: 100%; height: 100%; }
+@keyframes drift {
+  0%   { transform: translate3d(0,0,0) rotate(0deg); }
+  50%  { transform: translate3d(14px,-18px,0) rotate(8deg); }
+  100% { transform: translate3d(-12px,16px,0) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg .bubble { display: none; }
+  .hero-bg .alga, .hero-photo-glow { animation: none; }
+}
+@media (max-width: 900px) {
+  .hero-bg .alga { opacity: .3; }
+  .hero-bg .alga:nth-of-type(2), .hero-bg .alga:nth-of-type(6) { display: none; } /* would sit behind the numbers */
 }
 .hero .container { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
@@ -323,8 +389,18 @@ section { padding: 4.25rem 1.5rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .hero-actions .btn { min-height: 48px; padding-inline: 1.4rem; font-size: .98rem; }
 .hero-photo-wrapper { position: relative; width: min(100%, 360px); aspect-ratio: 1; margin: 0 auto; }
-/* one line-drawn culture behind the portrait */
-.hero-culture { position: absolute; inset: -17%; width: 134%; height: 134%; }
+.hero-photo-glow {
+  position: absolute; inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(95,184,90,0.38) 0%, rgba(34,211,238,0.25) 42%, transparent 72%);
+  filter: blur(22px);
+  animation: glow-pulse 6s var(--ease-in-out) infinite;
+  z-index: 0;
+}
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
 .hero-photo-blob {
   position: relative; width: 100%; height: 100%;
   -webkit-clip-path: url(#blobClip); clip-path: url(#blobClip);
@@ -483,7 +559,7 @@ section { padding: 4.25rem 1.5rem; }
 
 /* ---------- 22. RESPONSIVE ---------- */
 @media (max-width: 900px) {
-  .hero { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 3rem; background: linear-gradient(200deg, color-mix(in srgb, var(--s1) 13%, var(--color-bg)), var(--color-bg) 45%); }
+  .hero { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 3rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .hero-photo-wrapper { order: -1; width: 168px; margin: 1rem 0 .5rem 1.25rem; }
   .stats { margin-top: 2.25rem; }

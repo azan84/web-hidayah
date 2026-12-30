@@ -11,12 +11,39 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   var root = document.documentElement;
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
   var isDark = function () {
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : darkQuery.matches;
   };
 
-  if (reduce || !fine || !document.querySelector('.hero')) return;
+  // ---------- Hero algae avoid the cursor ----------
+  var hero = document.querySelector('.hero');
+  var algae = hero ? $$('.hero-bg .alga', hero) : [];
+  if (hero && algae.length && fine && !reduce) {
+    var hx = 0, hy = 0, hraf = 0;
+    var pushAlgae = function () {
+      hraf = 0;
+      var rects = algae.map(function (a) { return a.getBoundingClientRect(); });
+      algae.forEach(function (a, i) {
+        var r = rects[i];
+        var dx = r.left + r.width / 2 - hx, dy = r.top + r.height / 2 - hy;
+        var d = Math.hypot(dx, dy) || 1, reach = 240;
+        var k = d < reach ? (1 - d / reach) * 46 : 0;
+        a.style.setProperty('--m-px', (dx / d * k).toFixed(1) + 'px');
+        a.style.setProperty('--m-py', (dy / d * k).toFixed(1) + 'px');
+      });
+    };
+    hero.addEventListener('pointermove', function (e) {
+      hx = e.clientX; hy = e.clientY;
+      if (!hraf) hraf = requestAnimationFrame(pushAlgae);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () {
+      algae.forEach(function (a) { a.style.removeProperty('--m-px'); a.style.removeProperty('--m-py'); });
+    });
+  }
+
+  if (reduce || !fine || !hero) return;
 
   var canvas = document.createElement('canvas');
   canvas.className = 'm-plankton';
