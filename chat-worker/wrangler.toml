@@ -1,7 +1,15 @@
 name = "hidayah-site-chat"
 main = "src/index.js"
+# The Cloudflare account that holds biomechemical.com.
+account_id = "da119545222aa0cd3b41cc20d290de87"
 compatibility_date = "2026-05-01"
 compatibility_flags = ["nodejs_compat"]
+
+# Served from the site's own domain: some ISPs (e.g. Digi) block workers.dev in DNS.
+workers_dev = false
+routes = [
+  { pattern = "hidayah.biomechemical.com/chat", zone_name = "biomechemical.com" }
+]
 
 [vars]
 ALLOWED_ORIGINS = "https://hidayah.biomechemical.com"

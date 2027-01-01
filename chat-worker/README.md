@@ -4,7 +4,7 @@ The "Ask about my research" button on the main pages (`ask-hidayah.js` + `ask-hi
 talks to this Cloudflare Worker, which holds the Anthropic API key and answers with Claude
 (`claude-haiku-5-5`, low effort) using only the text published on the site.
 
-Live endpoint: `https://hidayah-site-chat.azan-sapardi.workers.dev/chat`
+Live endpoint: `https://hidayah.biomechemical.com/chat`
 
 ## After changing the website
 

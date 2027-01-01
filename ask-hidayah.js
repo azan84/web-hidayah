@@ -5,7 +5,7 @@
 
   var ENDPOINT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
     ? 'http://localhost:8787/chat' // `npm run dev` in chat-worker/
-    : 'https://hidayah-site-chat.azan-sapardi.workers.dev/chat';
+    : 'https://hidayah.biomechemical.com/chat';
   var STORE_KEY = 'ask-hidayah-chat-v1';
   var OPEN_KEY = 'ask-hidayah-open';
   var MAX_HISTORY = 12;
